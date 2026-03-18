@@ -60,14 +60,14 @@ repo-analysis-q1/
 
 ### Uygulama ve Servis İlişkileri
 
-| Bileşen | Teknoloji | Rol |
-|---------|-----------|-----|
-| **Web** | Next.js 14, React 18, Tailwind | Kullanıcı arayüzü, dashboard, landing |
-| **API** | NestJS, Prisma | REST API, iş orkestrasyonu, kalıcılık |
-| **Worker** | TypeScript, BullMQ | Arka plan işleri (sync, analyze, report) |
-| **Analyzer** | Python FastAPI | README ve yapı skorlama mantığı |
-| **PostgreSQL** | Prisma ORM | Ana veri deposu |
-| **Redis** | BullMQ | Kuyruk, job state |
+| Bileşen        | Teknoloji                      | Rol                                      |
+| -------------- | ------------------------------ | ---------------------------------------- |
+| **Web**        | Next.js 14, React 18, Tailwind | Kullanıcı arayüzü, dashboard, landing    |
+| **API**        | NestJS, Prisma                 | REST API, iş orkestrasyonu, kalıcılık    |
+| **Worker**     | TypeScript, BullMQ             | Arka plan işleri (sync, analyze, report) |
+| **Analyzer**   | Python FastAPI                 | README ve yapı skorlama mantığı          |
+| **PostgreSQL** | Prisma ORM                     | Ana veri deposu                          |
+| **Redis**      | BullMQ                         | Kuyruk, job state                        |
 
 ### Veri Akışı (Genel)
 
@@ -88,19 +88,19 @@ repo-analysis-q1/
 
 ### apps/
 
-| Alt dizin | İşlev | Durum |
-|-----------|-------|-------|
-| **web** | Next.js uygulaması, marketing landing, dashboard, repo detay | Tam |
-| **api** | NestJS API, auth, prisma, github, analysis, exports, workspaces | Tam (auth prod için eksik) |
-| **worker** | BullMQ processor’lar: installation-sync, repo-sync, repo-analyze, report-generate | Tam |
-| **analyzer** | FastAPI: /analyze/readme, /analyze/structure, /analyze/score (mock) | readme/structure tam, score mock |
+| Alt dizin    | İşlev                                                                             | Durum                            |
+| ------------ | --------------------------------------------------------------------------------- | -------------------------------- |
+| **web**      | Next.js uygulaması, marketing landing, dashboard, repo detay                      | Tam                              |
+| **api**      | NestJS API, auth, prisma, github, analysis, exports, workspaces                   | Tam (auth prod için eksik)       |
+| **worker**   | BullMQ processor’lar: installation-sync, repo-sync, repo-analyze, report-generate | Tam                              |
+| **analyzer** | FastAPI: /analyze/readme, /analyze/structure, /analyze/score (mock)               | readme/structure tam, score mock |
 
 ### packages/
 
-| Alt dizin | İşlev | Durum |
-|-----------|-------|-------|
-| **shared** | aggregateScores, JOB_NAMES, DTO’lar, createLogger | Tam |
-| **config** | tsconfig (base, node, nextjs), eslint | Tam |
+| Alt dizin  | İşlev                                             | Durum |
+| ---------- | ------------------------------------------------- | ----- |
+| **shared** | aggregateScores, JOB_NAMES, DTO’lar, createLogger | Tam   |
+| **config** | tsconfig (base, node, nextjs), eslint             | Tam   |
 
 ### docs/
 
@@ -153,58 +153,58 @@ repo-analysis-q1/
 
 ### Web (Next.js)
 
-| Özellik | Detay |
-|---------|-------|
-| **Amaç** | Kullanıcı arayüzü, dashboard, repo detay, rapor görüntüleme |
-| **Teknoloji** | Next.js 14, React 18, Tailwind, @repq1/shared |
-| **Sorumluluk** | API proxy, cookie tabanlı dev auth, marketing landing |
-| **Bağlantılar** | API’ye `/api` proxy; `NEXT_PUBLIC_API_URL` ile backend URL |
-| **Güçlü** | Temiz component yapısı, marketing sayfaları, export UI |
-| **Zayıf** | Test yok; OAuth/JWT yok |
-| **Öneri** | Production auth, temel E2E testler |
+| Özellik         | Detay                                                       |
+| --------------- | ----------------------------------------------------------- |
+| **Amaç**        | Kullanıcı arayüzü, dashboard, repo detay, rapor görüntüleme |
+| **Teknoloji**   | Next.js 14, React 18, Tailwind, @repq1/shared               |
+| **Sorumluluk**  | API proxy, cookie tabanlı dev auth, marketing landing       |
+| **Bağlantılar** | API’ye `/api` proxy; `NEXT_PUBLIC_API_URL` ile backend URL  |
+| **Güçlü**       | Temiz component yapısı, marketing sayfaları, export UI      |
+| **Zayıf**       | Test yok; OAuth/JWT yok                                     |
+| **Öneri**       | Production auth, temel E2E testler                          |
 
 ### API (NestJS)
 
-| Özellik | Detay |
-|---------|-------|
-| **Amaç** | REST API, iş orkestrasyonu, kalıcılık, GitHub entegrasyonu |
-| **Teknoloji** | NestJS, Prisma, BullMQ, class-validator |
-| **Sorumluluk** | Repo CRUD, analiz tetikleme, exports, workspaces, webhook |
-| **Bağlantılar** | Analyzer HTTP, Redis/BullMQ, PostgreSQL |
-| **Güçlü** | Modüler yapı, config validation, webhook signature |
-| **Zayıf** | AnalysisController guards yok; exports/process korumasız |
-| **Öneri** | AuthGuard ekleme, internal API key ile exports/process koruma |
+| Özellik         | Detay                                                         |
+| --------------- | ------------------------------------------------------------- |
+| **Amaç**        | REST API, iş orkestrasyonu, kalıcılık, GitHub entegrasyonu    |
+| **Teknoloji**   | NestJS, Prisma, BullMQ, class-validator                       |
+| **Sorumluluk**  | Repo CRUD, analiz tetikleme, exports, workspaces, webhook     |
+| **Bağlantılar** | Analyzer HTTP, Redis/BullMQ, PostgreSQL                       |
+| **Güçlü**       | Modüler yapı, config validation, webhook signature            |
+| **Zayıf**       | AnalysisController guards yok; exports/process korumasız      |
+| **Öneri**       | AuthGuard ekleme, internal API key ile exports/process koruma |
 
 ### Worker (BullMQ)
 
-| Özellik | Detay |
-|---------|-------|
-| **Amaç** | Arka plan işleri: installation sync, repo sync, repo analyze, report generate |
-| **Teknoloji** | TypeScript, BullMQ, Prisma, Octokit |
-| **Sorumluluk** | GitHub’dan veri çekme, analyzer çağrısı, skor/finding kaydetme |
-| **Bağlantılar** | API (exports/process), Analyzer, PostgreSQL, Redis |
-| **Güçlü** | Net job ayrımı, hata yönetimi, JobExecution kaydı |
-| **Zayıf** | Kendi PrismaClient; test yok |
-| **Öneri** | Shared Prisma modülü veya connection pool; unit testler |
+| Özellik         | Detay                                                                         |
+| --------------- | ----------------------------------------------------------------------------- |
+| **Amaç**        | Arka plan işleri: installation sync, repo sync, repo analyze, report generate |
+| **Teknoloji**   | TypeScript, BullMQ, Prisma, Octokit                                           |
+| **Sorumluluk**  | GitHub’dan veri çekme, analyzer çağrısı, skor/finding kaydetme                |
+| **Bağlantılar** | API (exports/process), Analyzer, PostgreSQL, Redis                            |
+| **Güçlü**       | Net job ayrımı, hata yönetimi, JobExecution kaydı                             |
+| **Zayıf**       | Kendi PrismaClient; test yok                                                  |
+| **Öneri**       | Shared Prisma modülü veya connection pool; unit testler                       |
 
 ### Analyzer (Python FastAPI)
 
-| Özellik | Detay |
-|---------|-------|
-| **Amaç** | README ve yapı analizi, skorlama |
-| **Teknoloji** | FastAPI, Pydantic, Ruff, pytest |
-| **Sorumluluk** | `/analyze/readme`, `/analyze/structure` — gerçek skorlama |
-| **Bağlantılar** | Worker HTTP ile çağırıyor |
-| **Güçlü** | Kural tabanlı, deterministik; README ve structure testleri var |
-| **Zayıf** | `/analyze/score` mock; auth/rate limit yok |
-| **Öneri** | Score endpoint’i gerçek mantık veya kaldır; rate limiting |
+| Özellik         | Detay                                                          |
+| --------------- | -------------------------------------------------------------- |
+| **Amaç**        | README ve yapı analizi, skorlama                               |
+| **Teknoloji**   | FastAPI, Pydantic, Ruff, pytest                                |
+| **Sorumluluk**  | `/analyze/readme`, `/analyze/structure` — gerçek skorlama      |
+| **Bağlantılar** | Worker HTTP ile çağırıyor                                      |
+| **Güçlü**       | Kural tabanlı, deterministik; README ve structure testleri var |
+| **Zayıf**       | `/analyze/score` mock; auth/rate limit yok                     |
+| **Öneri**       | Score endpoint’i gerçek mantık veya kaldır; rate limiting      |
 
 ### Shared / Config Paketleri
 
-| Paket | Amaç | Durum |
-|-------|------|-------|
+| Paket      | Amaç                                        | Durum                                 |
+| ---------- | ------------------------------------------- | ------------------------------------- |
 | **shared** | aggregateScores, DTO’lar, JOB_NAMES, logger | Tam; analyzer kendi schema kullanıyor |
-| **config** | tsconfig, eslint | Tam |
+| **config** | tsconfig, eslint                            | Tam                                   |
 
 ---
 
@@ -250,19 +250,19 @@ repo-analysis-q1/
 
 ### Modeller (Prisma)
 
-| Model | İlişkiler | Açıklama |
-|-------|-----------|----------|
-| **User** | WorkspaceMember | Kullanıcı |
-| **Workspace** | Members, Installations, Invites | Çalışma alanı |
-| **WorkspaceMember** | Workspace, User | Rol (OWNER, ADMIN, MEMBER, VIEWER) |
-| **GithubInstallation** | Workspace, Repository | GitHub App kurulumu |
-| **Repository** | Installation, AnalysisRun | Repo metadata |
-| **AnalysisRun** | Repository, ScoreCard, Finding, JobExecution, ReportExport | Analiz çalıştırması |
-| **ScoreCard** | AnalysisRun | Skor kartı |
-| **Finding** | AnalysisRun | Bulgu (readme/structure) |
-| **JobExecution** | AnalysisRun | Job metadata |
-| **ReportExport** | AnalysisRun | JSON/Markdown/PDF export |
-| **WebhookDelivery** | — | Webhook idempotency |
+| Model                  | İlişkiler                                                  | Açıklama                           |
+| ---------------------- | ---------------------------------------------------------- | ---------------------------------- |
+| **User**               | WorkspaceMember                                            | Kullanıcı                          |
+| **Workspace**          | Members, Installations, Invites                            | Çalışma alanı                      |
+| **WorkspaceMember**    | Workspace, User                                            | Rol (OWNER, ADMIN, MEMBER, VIEWER) |
+| **GithubInstallation** | Workspace, Repository                                      | GitHub App kurulumu                |
+| **Repository**         | Installation, AnalysisRun                                  | Repo metadata                      |
+| **AnalysisRun**        | Repository, ScoreCard, Finding, JobExecution, ReportExport | Analiz çalıştırması                |
+| **ScoreCard**          | AnalysisRun                                                | Skor kartı                         |
+| **Finding**            | AnalysisRun                                                | Bulgu (readme/structure)           |
+| **JobExecution**       | AnalysisRun                                                | Job metadata                       |
+| **ReportExport**       | AnalysisRun                                                | JSON/Markdown/PDF export           |
+| **WebhookDelivery**    | —                                                          | Webhook idempotency                |
 
 ### Veri Yaşam Döngüsü
 
@@ -305,12 +305,12 @@ repo-analysis-q1/
 
 ### Güçlü / Geliştirilecek Noktalar
 
-| Güçlü | Geliştirilecek |
-|-------|----------------|
-| Deterministik skorlama | issuePrHealth implementasyonu |
-| Şeffaf kural seti | Ağırlıklar konfigüre edilebilir olmalı |
-| Confidence skoru | AI-assisted scoring (planlanan) |
-| Test coverage (analyzer) | API/worker için skorlama testleri |
+| Güçlü                    | Geliştirilecek                         |
+| ------------------------ | -------------------------------------- |
+| Deterministik skorlama   | issuePrHealth implementasyonu          |
+| Şeffaf kural seti        | Ağırlıklar konfigüre edilebilir olmalı |
+| Confidence skoru         | AI-assisted scoring (planlanan)        |
+| Test coverage (analyzer) | API/worker için skorlama testleri      |
 
 ---
 
@@ -396,18 +396,18 @@ repo-analysis-q1/
 
 ## 10. Gözlemlenen Sorunlar ve Teknik Borç
 
-| Kategori | Sorun |
-|----------|-------|
-| **Mimari** | Worker kendi PrismaClient; API ile paylaşılmıyor |
-| **Auth** | Production auth yok; X-User-Id spoof edilebilir |
-| **Endpoint** | AnalysisController, exports/process korumasız |
-| **Analyzer** | /analyze/score mock; API kullanıyor, worker kullanmıyor |
-| **Veri** | repositories.findAll boş workspaceIds → tüm repolar |
-| **Test** | Web, API, worker test yok; shared ve analyzer’da var |
-| **Naming** | AnalysisStatus (QUEUED/SYNCING) vs dokümandaki PENDING/RUNNING |
-| **Kod** | packages/shared scores interface’leri analyzer tarafından kullanılmıyor |
-| **Export** | PDF placeholder; gerçek PDF üretimi yok |
-| **Ölçeklenme** | Analyzer stateless; worker horizontal scale için uygun |
+| Kategori       | Sorun                                                                   |
+| -------------- | ----------------------------------------------------------------------- |
+| **Mimari**     | Worker kendi PrismaClient; API ile paylaşılmıyor                        |
+| **Auth**       | Production auth yok; X-User-Id spoof edilebilir                         |
+| **Endpoint**   | AnalysisController, exports/process korumasız                           |
+| **Analyzer**   | /analyze/score mock; API kullanıyor, worker kullanmıyor                 |
+| **Veri**       | repositories.findAll boş workspaceIds → tüm repolar                     |
+| **Test**       | Web, API, worker test yok; shared ve analyzer’da var                    |
+| **Naming**     | AnalysisStatus (QUEUED/SYNCING) vs dokümandaki PENDING/RUNNING          |
+| **Kod**        | packages/shared scores interface’leri analyzer tarafından kullanılmıyor |
+| **Export**     | PDF placeholder; gerçek PDF üretimi yok                                 |
+| **Ölçeklenme** | Analyzer stateless; worker horizontal scale için uygun                  |
 
 ---
 
@@ -425,15 +425,15 @@ repo-analysis-q1/
 
 ## 12. Release Readiness Değerlendirmesi
 
-| Seviye | Açıklama |
-|--------|----------|
-| Demo | ✅ Çalışır demo mevcut |
-| Alpha | ✅ Çekirdek akışlar çalışıyor |
-| Beta | ⚠️ Auth, test, güvenlik eksik |
-| Internal tool | ✅ Uygun |
-| Early release | ⚠️ Dikkatli; auth ve guard’lar eklenmeli |
-| Production candidate | ❌ Eksikler var |
-| Public launch | ❌ Önce production auth, test, güvenlik |
+| Seviye               | Açıklama                                 |
+| -------------------- | ---------------------------------------- |
+| Demo                 | ✅ Çalışır demo mevcut                   |
+| Alpha                | ✅ Çekirdek akışlar çalışıyor            |
+| Beta                 | ⚠️ Auth, test, güvenlik eksik            |
+| Internal tool        | ✅ Uygun                                 |
+| Early release        | ⚠️ Dikkatli; auth ve guard’lar eklenmeli |
+| Production candidate | ❌ Eksikler var                          |
+| Public launch        | ❌ Önce production auth, test, güvenlik  |
 
 **Puan:** Alpha / erken beta. Internal veya güvenilir early adopter kullanımı için uygun; genel production için yeterli değil.
 

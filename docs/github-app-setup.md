@@ -16,21 +16,21 @@ This guide explains how to create and configure a GitHub App for Repq1's integra
 
 ## 2. Required Permissions
 
-| Permission | Access |
-|------------|--------|
-| **Metadata** | Read-only |
-| **Contents** | Read-only |
-| **Issues** | Read-only |
+| Permission        | Access    |
+| ----------------- | --------- |
+| **Metadata**      | Read-only |
+| **Contents**      | Read-only |
+| **Issues**        | Read-only |
 | **Pull requests** | Read-only |
-| **Releases** | Read-only |
+| **Releases**      | Read-only |
 
 ## 3. Webhook Events to Subscribe
 
-| Event | Actions Handled |
-|-------|-----------------|
-| `installation` | created, updated, deleted |
-| `installation_repositories` | added, removed |
-| `repository` | created, renamed, transferred |
+| Event                       | Actions Handled               |
+| --------------------------- | ----------------------------- |
+| `installation`              | created, updated, deleted     |
+| `installation_repositories` | added, removed                |
+| `repository`                | created, renamed, transferred |
 
 ## 4. Environment Variables
 

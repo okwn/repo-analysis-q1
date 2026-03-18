@@ -17,18 +17,18 @@ Workspace ── GithubInstallation ── Repository ── AnalysisRun ──�
 
 ## Models
 
-| Model | Description |
-|-------|-------------|
-| **User** | Platform user (email, name, avatar) |
-| **Workspace** | Team/organization container |
-| **WorkspaceMember** | User membership in workspace (role: OWNER, ADMIN, MEMBER) |
-| **GithubInstallation** | GitHub App installation linked to workspace |
-| **Repository** | Repo synced from GitHub (belongs to installation) |
-| **AnalysisRun** | Single analysis execution (status: PENDING, RUNNING, COMPLETED, FAILED) |
-| **ScoreCard** | Aggregated scores for an analysis run |
-| **Finding** | Individual finding (severity: INFO, WARNING, CRITICAL) |
-| **JobExecution** | BullMQ job execution record |
-| **ReportExport** | Exported report (status: PENDING, PROCESSING, COMPLETED, FAILED) |
+| Model                  | Description                                                             |
+| ---------------------- | ----------------------------------------------------------------------- |
+| **User**               | Platform user (email, name, avatar)                                     |
+| **Workspace**          | Team/organization container                                             |
+| **WorkspaceMember**    | User membership in workspace (role: OWNER, ADMIN, MEMBER)               |
+| **GithubInstallation** | GitHub App installation linked to workspace                             |
+| **Repository**         | Repo synced from GitHub (belongs to installation)                       |
+| **AnalysisRun**        | Single analysis execution (status: PENDING, RUNNING, COMPLETED, FAILED) |
+| **ScoreCard**          | Aggregated scores for an analysis run                                   |
+| **Finding**            | Individual finding (severity: INFO, WARNING, CRITICAL)                  |
+| **JobExecution**       | BullMQ job execution record                                             |
+| **ReportExport**       | Exported report (status: PENDING, PROCESSING, COMPLETED, FAILED)        |
 
 ## Enums
 

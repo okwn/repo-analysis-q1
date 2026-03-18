@@ -9,14 +9,14 @@ Run the full Repq1 system locally with Docker Compose.
 
 ## Container Services
 
-| Service   | Port | Description                    |
-|-----------|------|--------------------------------|
-| postgres  | 5432 | PostgreSQL database            |
-| redis     | 6379 | Redis for BullMQ                |
-| api       | 3001 | NestJS API                      |
-| worker    | -    | BullMQ job processor            |
-| analyzer  | 8000 | Python FastAPI analysis service |
-| web       | 3000 | Next.js frontend                |
+| Service  | Port | Description                     |
+| -------- | ---- | ------------------------------- |
+| postgres | 5432 | PostgreSQL database             |
+| redis    | 6379 | Redis for BullMQ                |
+| api      | 3001 | NestJS API                      |
+| worker   | -    | BullMQ job processor            |
+| analyzer | 8000 | Python FastAPI analysis service |
+| web      | 3000 | Next.js frontend                |
 
 ## Startup Steps
 
@@ -79,15 +79,15 @@ Or use the web UI: open http://localhost:3000 (dev login first at /auth/dev), go
 
 ## Environment Variables
 
-| Variable | Default | Used by |
-|----------|---------|---------|
-| DATABASE_URL | postgresql://repq1:repq1_dev@postgres:5432/repq1 | api, worker |
-| REDIS_HOST | redis | api, worker |
-| REDIS_PORT | 6379 | api, worker |
-| ANALYZER_URL | http://analyzer:8000 | api |
-| API_URL | http://api:3001 | worker |
-| NEXT_PUBLIC_API_URL | http://api:3001 | web (server-side proxy) |
-| DEV_ALLOW_DEV_USER | true | api (enables /auth/dev-user) |
+| Variable            | Default                                          | Used by                      |
+| ------------------- | ------------------------------------------------ | ---------------------------- |
+| DATABASE_URL        | postgresql://repq1:repq1_dev@postgres:5432/repq1 | api, worker                  |
+| REDIS_HOST          | redis                                            | api, worker                  |
+| REDIS_PORT          | 6379                                             | api, worker                  |
+| ANALYZER_URL        | http://analyzer:8000                             | api                          |
+| API_URL             | http://api:3001                                  | worker                       |
+| NEXT_PUBLIC_API_URL | http://api:3001                                  | web (server-side proxy)      |
+| DEV_ALLOW_DEV_USER  | true                                             | api (enables /auth/dev-user) |
 
 ## Manual Configuration
 

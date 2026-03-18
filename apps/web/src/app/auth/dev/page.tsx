@@ -34,9 +34,7 @@ export default async function DevLoginPage() {
     <div className="flex min-h-[50vh] items-center justify-center">
       <div className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-lg font-semibold text-slate-900">Dev login</h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Sign in as a development user (no real auth)
-        </p>
+        <p className="mt-1 text-sm text-slate-600">Sign in as a development user (no real auth)</p>
         <div className="mt-6 space-y-2">
           {users.map((user) => (
             <DevLoginForm key={user.id} user={user} />

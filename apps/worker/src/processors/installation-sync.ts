@@ -30,7 +30,8 @@ export async function processInstallationSync(ghInstallationId: number): Promise
   const { token } = await auth({ type: "installation", installationId: ghInstallationId });
   const octokit = new Octokit({ auth: token });
 
-  const repos: Array<{ id: number; name: string; full_name: string; owner?: { login?: string } }> = [];
+  const repos: Array<{ id: number; name: string; full_name: string; owner?: { login?: string } }> =
+    [];
   let page = 1;
   while (true) {
     const res = await octokit.request("GET /installation/repositories", {

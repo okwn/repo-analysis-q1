@@ -72,27 +72,18 @@ export default async function RepoDetailPage({ params, searchParams }: PageProps
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-4">
-        <Link
-          href="/dashboard"
-          className="text-sm font-medium text-slate-500 hover:text-slate-900"
-        >
+        <Link href="/dashboard" className="text-sm font-medium text-slate-500 hover:text-slate-900">
           ← Dashboard
         </Link>
       </div>
 
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            {repo.fullName}
-          </h1>
-          {repo.description && (
-            <p className="mt-1 text-slate-600">{repo.description}</p>
-          )}
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{repo.fullName}</h1>
+          {repo.description && <p className="mt-1 text-slate-600">{repo.description}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-500">
             <span>Branch: {repo.defaultBranch}</span>
-            {repo.stars != null && (
-              <span>★ {repo.stars.toLocaleString()}</span>
-            )}
+            {repo.stars != null && <span>★ {repo.stars.toLocaleString()}</span>}
             <a
               href={repo.url}
               target="_blank"
@@ -121,39 +112,28 @@ export default async function RepoDetailPage({ params, searchParams }: PageProps
               nextRunAt={repo.nextRunAt}
             />
           )}
-          {latestAnalysis && (
-            <StatusBadge status={latestAnalysis.status} />
-          )}
-          {canTriggerAnalysis && (
-            <TriggerAnalysisButton repositoryId={id} />
-          )}
+          {latestAnalysis && <StatusBadge status={latestAnalysis.status} />}
+          {canTriggerAnalysis && <TriggerAnalysisButton repositoryId={id} />}
         </div>
       </div>
 
       {scoreCard && (
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-sm font-semibold text-slate-900">
-              Latest scorecard
-            </h2>
+            <h2 className="text-sm font-semibold text-slate-900">Latest scorecard</h2>
             {canExport && (reportData?.id ?? latestAnalysis?.id) && (
-              <ExportReportActions
-                analysisRunId={(reportData?.id ?? latestAnalysis?.id)!}
-              />
+              <ExportReportActions analysisRunId={(reportData?.id ?? latestAnalysis?.id)!} />
             )}
           </div>
           <div className="space-y-4">
             <div className="flex items-center gap-6 rounded-lg border border-slate-200 bg-white p-6">
               <div>
-                <p className="text-xs font-medium uppercase text-slate-500">
-                  Overall
-                </p>
+                <p className="text-xs font-medium uppercase text-slate-500">Overall</p>
                 <ScoreBadge score={scoreCard.overall} size="lg" showLabel />
               </div>
               {reportData?.scoreCard?.analyzedAt && (
                 <p className="text-xs text-slate-500">
-                  Analyzed{" "}
-                  {new Date(reportData.scoreCard.analyzedAt).toLocaleString()}
+                  Analyzed {new Date(reportData.scoreCard.analyzedAt).toLocaleString()}
                 </p>
               )}
             </div>
@@ -180,19 +160,11 @@ export default async function RepoDetailPage({ params, searchParams }: PageProps
       {findings.length > 0 && (
         <section className="grid gap-6 lg:grid-cols-2">
           <div>
-            <h2 className="mb-4 text-sm font-semibold text-slate-900">
-              README analysis
-            </h2>
-            <FindingsPanel
-              findings={findings}
-              title="README findings"
-              categoryFilter="readme"
-            />
+            <h2 className="mb-4 text-sm font-semibold text-slate-900">README analysis</h2>
+            <FindingsPanel findings={findings} title="README findings" categoryFilter="readme" />
           </div>
           <div>
-            <h2 className="mb-4 text-sm font-semibold text-slate-900">
-              Structure analysis
-            </h2>
+            <h2 className="mb-4 text-sm font-semibold text-slate-900">Structure analysis</h2>
             <FindingsPanel
               findings={findings}
               title="Structure findings"
@@ -203,9 +175,7 @@ export default async function RepoDetailPage({ params, searchParams }: PageProps
       )}
 
       <section>
-        <h2 className="mb-4 text-sm font-semibold text-slate-900">
-          Analysis history
-        </h2>
+        <h2 className="mb-4 text-sm font-semibold text-slate-900">Analysis history</h2>
         <AnalysisTimeline runs={runs} repositoryId={id} />
       </section>
     </div>

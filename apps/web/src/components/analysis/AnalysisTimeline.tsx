@@ -37,13 +37,9 @@ export function AnalysisTimeline({ runs, repositoryId }: AnalysisTimelineProps) 
         >
           <div className="flex items-center gap-4">
             <StatusBadge status={run.status} />
-            <span className="text-sm text-slate-500">
-              {formatDate(run.startedAt)}
-            </span>
+            <span className="text-sm text-slate-500">{formatDate(run.startedAt)}</span>
           </div>
-          {run.scoreCard && (
-            <ScoreBadge score={run.scoreCard.overall} size="sm" />
-          )}
+          {run.scoreCard && <ScoreBadge score={run.scoreCard.overall} size="sm" />}
         </Link>
       ))}
     </div>

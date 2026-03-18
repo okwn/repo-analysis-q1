@@ -35,16 +35,16 @@ Repq1 helps engineering leads, platform teams, and open source maintainers under
 
 ## Core Features
 
-| Feature | Status | Description |
-|---------|--------|--------------|
-| README analysis | Implemented | Section coverage, clarity, onboarding, contribution guidance |
-| Structure analysis | Implemented | src/tests/docs, config hygiene, test presence, technical debt |
-| Health scorecards | Implemented | Overall 0–100 + dimension scores (incl. issue/PR proxy) |
-| GitHub integration | Implemented | App install, webhooks, repo sync |
-| Queue-based analysis | Implemented | BullMQ jobs for sync, analyze, report |
-| Dashboard & reports | Implemented | Next.js UI, score breakdown, findings panel |
-| Report exports | Implemented | JSON, Markdown (PDF planned) |
-| Workspace / team support | Implemented | Workspaces, members, roles (OWNER, ADMIN, MEMBER, VIEWER) |
+| Feature                  | Status      | Description                                                   |
+| ------------------------ | ----------- | ------------------------------------------------------------- |
+| README analysis          | Implemented | Section coverage, clarity, onboarding, contribution guidance  |
+| Structure analysis       | Implemented | src/tests/docs, config hygiene, test presence, technical debt |
+| Health scorecards        | Implemented | Overall 0–100 + dimension scores (incl. issue/PR proxy)       |
+| GitHub integration       | Implemented | App install, webhooks, repo sync                              |
+| Queue-based analysis     | Implemented | BullMQ jobs for sync, analyze, report                         |
+| Dashboard & reports      | Implemented | Next.js UI, score breakdown, findings panel                   |
+| Report exports           | Implemented | JSON, Markdown (PDF planned)                                  |
+| Workspace / team support | Implemented | Workspaces, members, roles (OWNER, ADMIN, MEMBER, VIEWER)     |
 
 ---
 
@@ -67,14 +67,14 @@ Repq1 helps engineering leads, platform teams, and open source maintainers under
                                         └─────────────┘
 ```
 
-| Component | Stack | Role |
-|-----------|-------|------|
-| **web** | Next.js 14, React 18, Tailwind | Frontend, dashboard, landing |
-| **api** | NestJS, Prisma | REST API, orchestration, persistence |
-| **worker** | TypeScript, BullMQ | Background jobs (sync, analyze, report) |
-| **analyzer** | Python FastAPI | README and structure scoring |
-| **postgres** | PostgreSQL 16 | Primary data store |
-| **redis** | Redis 7 | BullMQ queue |
+| Component    | Stack                          | Role                                    |
+| ------------ | ------------------------------ | --------------------------------------- |
+| **web**      | Next.js 14, React 18, Tailwind | Frontend, dashboard, landing            |
+| **api**      | NestJS, Prisma                 | REST API, orchestration, persistence    |
+| **worker**   | TypeScript, BullMQ             | Background jobs (sync, analyze, report) |
+| **analyzer** | Python FastAPI                 | README and structure scoring            |
+| **postgres** | PostgreSQL 16                  | Primary data store                      |
+| **redis**    | Redis 7                        | BullMQ queue                            |
 
 ---
 
@@ -101,15 +101,15 @@ repo-analysis-q1/
 
 ## Tech Stack
 
-| Layer | Technologies |
-|-------|--------------|
-| Frontend | Next.js 14, React 18, Tailwind CSS |
-| API | NestJS, Prisma, class-validator |
-| Worker | BullMQ, Octokit |
+| Layer    | Technologies                         |
+| -------- | ------------------------------------ |
+| Frontend | Next.js 14, React 18, Tailwind CSS   |
+| API      | NestJS, Prisma, class-validator      |
+| Worker   | BullMQ, Octokit                      |
 | Analyzer | Python 3.11, FastAPI, Pydantic, Ruff |
-| Data | PostgreSQL, Redis |
-| Infra | Docker, Docker Compose |
-| Monorepo | pnpm workspaces |
+| Data     | PostgreSQL, Redis                    |
+| Infra    | Docker, Docker Compose               |
+| Monorepo | pnpm workspaces                      |
 
 ---
 
@@ -200,15 +200,15 @@ make dev-analyzer
 
 **9. Access the application**
 
-| Service | URL |
-|---------|-----|
-| Web UI | http://localhost:3000 |
-| Dashboard | http://localhost:3000/dashboard |
-| Dev login | http://localhost:3000/auth/dev |
-| API | http://localhost:3001 |
-| API health | http://localhost:3001/health |
-| Analyzer | http://localhost:8000 |
-| Analyzer docs | http://localhost:8000/docs |
+| Service       | URL                             |
+| ------------- | ------------------------------- |
+| Web UI        | http://localhost:3000           |
+| Dashboard     | http://localhost:3000/dashboard |
+| Dev login     | http://localhost:3000/auth/dev  |
+| API           | http://localhost:3001           |
+| API health    | http://localhost:3001/health    |
+| Analyzer      | http://localhost:8000           |
+| Analyzer docs | http://localhost:8000/docs      |
 
 **10. Trigger analysis (after seed)**
 
@@ -227,58 +227,58 @@ pnpm db:trigger-analysis
 
 ### Database
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
+| Variable       | Required          | Default                                             | Description                  |
+| -------------- | ----------------- | --------------------------------------------------- | ---------------------------- |
 | `DATABASE_URL` | Yes (api, worker) | `postgresql://repq1:repq1_dev@localhost:5432/repq1` | PostgreSQL connection string |
 
 ### Redis
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `REDIS_HOST` | Yes | `localhost` | Redis host |
-| `REDIS_PORT` | No | `6379` | Redis port |
-| `REDIS_URL` | No | `redis://localhost:6379` | Full Redis URL |
+| Variable     | Required | Default                  | Description    |
+| ------------ | -------- | ------------------------ | -------------- |
+| `REDIS_HOST` | Yes      | `localhost`              | Redis host     |
+| `REDIS_PORT` | No       | `6379`                   | Redis port     |
+| `REDIS_URL`  | No       | `redis://localhost:6379` | Full Redis URL |
 
 ### GitHub App
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `GITHUB_APP_ID` | For GitHub integration | GitHub App ID |
-| `GITHUB_APP_PRIVATE_KEY` | For GitHub integration | PEM-encoded private key (escape `\n`) |
-| `GITHUB_WEBHOOK_SECRET` | For webhooks | Webhook secret for signature validation |
-| `GITHUB_APP_CLIENT_ID` | Optional | OAuth client ID |
-| `GITHUB_APP_CLIENT_SECRET` | Optional | OAuth client secret |
+| Variable                   | Required               | Description                             |
+| -------------------------- | ---------------------- | --------------------------------------- |
+| `GITHUB_APP_ID`            | For GitHub integration | GitHub App ID                           |
+| `GITHUB_APP_PRIVATE_KEY`   | For GitHub integration | PEM-encoded private key (escape `\n`)   |
+| `GITHUB_WEBHOOK_SECRET`    | For webhooks           | Webhook secret for signature validation |
+| `GITHUB_APP_CLIENT_ID`     | Optional               | OAuth client ID                         |
+| `GITHUB_APP_CLIENT_SECRET` | Optional               | OAuth client secret                     |
 
 ### Analyzer
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
+| Variable       | Required          | Default                 | Description          |
+| -------------- | ----------------- | ----------------------- | -------------------- |
 | `ANALYZER_URL` | Yes (api, worker) | `http://localhost:8000` | Analyzer service URL |
 
 ### Web
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `NEXT_PUBLIC_API_URL` | Yes | `http://localhost:3001` | API base URL (used for server-side proxy) |
+| Variable              | Required | Default                 | Description                               |
+| --------------------- | -------- | ----------------------- | ----------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Yes      | `http://localhost:3001` | API base URL (used for server-side proxy) |
 
 ### Auth
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `JWT_SECRET` | Production | — | Secret for JWT signing (required in prod unless dev login) |
-| `JWT_EXPIRES_IN` | No | `7d` | JWT expiration (e.g. `7d`, `24h`) |
-| `DEV_ALLOW_DEV_USER` | No | — | Set to `true` to enable `/auth/dev` login |
-| `DEV_USER_ID` | No | — | Default user ID for dev login |
-| `INTERNAL_API_KEY` | Production | — | API key for worker→API calls (exports/process) |
-| `ANALYZER_API_KEY` | Optional | — | API key to protect analyzer (api + worker send it) |
+| Variable             | Required   | Default | Description                                                |
+| -------------------- | ---------- | ------- | ---------------------------------------------------------- |
+| `JWT_SECRET`         | Production | —       | Secret for JWT signing (required in prod unless dev login) |
+| `JWT_EXPIRES_IN`     | No         | `7d`    | JWT expiration (e.g. `7d`, `24h`)                          |
+| `DEV_ALLOW_DEV_USER` | No         | —       | Set to `true` to enable `/auth/dev` login                  |
+| `DEV_USER_ID`        | No         | —       | Default user ID for dev login                              |
+| `INTERNAL_API_KEY`   | Production | —       | API key for worker→API calls (exports/process)             |
+| `ANALYZER_API_KEY`   | Optional   | —       | API key to protect analyzer (api + worker send it)         |
 
 ### Other
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PORT` | No | `3001` | API port |
-| `NODE_ENV` | No | `development` | `development` \| `production` \| `test` |
-| `CORS_ORIGIN` | Production | — | Comma-separated allowed origins |
+| Variable      | Required   | Default       | Description                             |
+| ------------- | ---------- | ------------- | --------------------------------------- |
+| `PORT`        | No         | `3001`        | API port                                |
+| `NODE_ENV`    | No         | `development` | `development` \| `production` \| `test` |
+| `CORS_ORIGIN` | Production | —             | Comma-separated allowed origins         |
 
 ---
 
@@ -304,14 +304,14 @@ docker compose up -d --build
 
 **Services:**
 
-| Service | Port | Description |
-|---------|------|--------------|
-| postgres | 5432 | PostgreSQL |
-| redis | 6379 | Redis |
-| api | 3001 | NestJS API |
-| worker | — | BullMQ worker |
-| analyzer | 8000 | Python analyzer |
-| web | 3000 | Next.js frontend |
+| Service  | Port | Description      |
+| -------- | ---- | ---------------- |
+| postgres | 5432 | PostgreSQL       |
+| redis    | 6379 | Redis            |
+| api      | 3001 | NestJS API       |
+| worker   | —    | BullMQ worker    |
+| analyzer | 8000 | Python analyzer  |
+| web      | 3000 | Next.js frontend |
 
 **Migrations:** Run automatically on API startup.
 
@@ -337,25 +337,25 @@ See [docs/docker-local-stack.md](docs/docker-local-stack.md) for full details.
 
 **Base URL:** http://localhost:3001
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/health` | API health check |
-| GET | `/health/deps` | Dependency health (analyzer) |
-| GET | `/repositories` | List repositories |
-| GET | `/repositories/:id` | Get repository |
-| GET | `/analysis/runs/:repositoryId` | List analysis runs |
-| POST | `/analysis/trigger/:repositoryId` | Trigger analysis |
-| GET | `/analysis/score/:owner/:repo` | Get score (readme + structure + aggregate) |
-| GET | `/github/status` | GitHub integration status |
+| Method | Endpoint                          | Description                                |
+| ------ | --------------------------------- | ------------------------------------------ |
+| GET    | `/health`                         | API health check                           |
+| GET    | `/health/deps`                    | Dependency health (analyzer)               |
+| GET    | `/repositories`                   | List repositories                          |
+| GET    | `/repositories/:id`               | Get repository                             |
+| GET    | `/analysis/runs/:repositoryId`    | List analysis runs                         |
+| POST   | `/analysis/trigger/:repositoryId` | Trigger analysis                           |
+| GET    | `/analysis/score/:owner/:repo`    | Get score (readme + structure + aggregate) |
+| GET    | `/github/status`                  | GitHub integration status                  |
 
 **Analyzer (http://localhost:8000):**
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/health` | Health check |
-| POST | `/analyze/readme` | Analyze README content |
-| POST | `/analyze/structure` | Analyze repo structure |
-| POST | `/analyze/score` | (Deprecated) Use readme + structure instead |
+| Method | Endpoint             | Description                                 |
+| ------ | -------------------- | ------------------------------------------- |
+| GET    | `/health`            | Health check                                |
+| POST   | `/analyze/readme`    | Analyze README content                      |
+| POST   | `/analyze/structure` | Analyze repo structure                      |
+| POST   | `/analyze/score`     | (Deprecated) Use readme + structure instead |
 
 Full reference: [docs/endpoints.md](docs/endpoints.md)
 
@@ -375,11 +375,11 @@ Full reference: [docs/endpoints.md](docs/endpoints.md)
 
 ## Roadmap
 
-| Phase | Focus |
-|-------|-------|
+| Phase       | Focus                                                                           |
+| ----------- | ------------------------------------------------------------------------------- |
 | **Current** | Core analysis, dashboard, exports (JSON/Markdown), GitHub App, JWT auth, guards |
-| **Next** | Score trend charts, PDF export, full Issue/PR health (GitHub API) |
-| **Later** | Custom scoring weights, comparative scoring, AI-assisted analysis |
+| **Next**    | Score trend charts, PDF export, full Issue/PR health (GitHub API)               |
+| **Later**   | Custom scoring weights, comparative scoring, AI-assisted analysis               |
 
 ---
 

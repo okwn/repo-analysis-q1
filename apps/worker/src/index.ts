@@ -55,14 +55,23 @@ for (const worker of processors) {
     logger.info("Job completed", { jobId: job?.id, jobName: worker.name });
   });
   worker.on("failed", (job, err) => {
-    logger.error("Job failed", { jobId: job?.id, jobName: worker.name }, {
-      error: err?.message,
-      stack: err?.stack,
-      data: job?.data,
-    });
+    logger.error(
+      "Job failed",
+      { jobId: job?.id, jobName: worker.name },
+      {
+        error: err?.message,
+        stack: err?.stack,
+        data: job?.data,
+      }
+    );
   });
 }
 
 logger.info("Worker started", {
-  jobs: [JOB_NAMES.INSTALLATION_SYNC, JOB_NAMES.REPO_SYNC, JOB_NAMES.REPO_ANALYZE, JOB_NAMES.REPORT_GENERATE],
+  jobs: [
+    JOB_NAMES.INSTALLATION_SYNC,
+    JOB_NAMES.REPO_SYNC,
+    JOB_NAMES.REPO_ANALYZE,
+    JOB_NAMES.REPORT_GENERATE,
+  ],
 });

@@ -66,16 +66,16 @@ make dev-analyzer
 
 ## Service URLs
 
-| Service | URL |
-|---------|-----|
-| Web | http://localhost:3000 |
-| Web Dashboard | http://localhost:3000/dashboard |
-| API | http://localhost:3001 |
-| API Health | http://localhost:3001/health |
+| Service           | URL                               |
+| ----------------- | --------------------------------- |
+| Web               | http://localhost:3000             |
+| Web Dashboard     | http://localhost:3000/dashboard   |
+| API               | http://localhost:3001             |
+| API Health        | http://localhost:3001/health      |
 | API Health (deps) | http://localhost:3001/health/deps |
-| Analyzer | http://localhost:8000 |
-| Analyzer Docs | http://localhost:8000/docs |
-| Analyzer Health | http://localhost:8000/health |
+| Analyzer          | http://localhost:8000             |
+| Analyzer Docs     | http://localhost:8000/docs        |
+| Analyzer Health   | http://localhost:8000/health      |
 
 See [endpoints.md](endpoints.md) for full API reference.
 

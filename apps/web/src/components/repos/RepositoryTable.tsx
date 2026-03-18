@@ -8,10 +8,7 @@ interface RepositoryTableProps {
   scorecards?: Map<string, { overall: number } | null>;
 }
 
-export function RepositoryTable({
-  repositories,
-  scorecards = new Map(),
-}: RepositoryTableProps) {
+export function RepositoryTable({ repositories, scorecards = new Map() }: RepositoryTableProps) {
   if (repositories.length === 0) {
     return (
       <EmptyState
@@ -58,9 +55,7 @@ export function RepositoryTable({
                     </p>
                   )}
                 </td>
-                <td className="px-6 py-4 text-sm text-slate-600">
-                  {repo.defaultBranch}
-                </td>
+                <td className="px-6 py-4 text-sm text-slate-600">{repo.defaultBranch}</td>
                 <td className="px-6 py-4">
                   {sc ? (
                     <ScoreBadge score={sc.overall} size="sm" />

@@ -168,21 +168,15 @@ export async function getRepository(id: string): Promise<Repository> {
   return fetchApi<Repository>(`/repositories/${id}`);
 }
 
-export async function getLatestAnalysis(
-  repositoryId: string
-): Promise<AnalysisRun | null> {
+export async function getLatestAnalysis(repositoryId: string): Promise<AnalysisRun | null> {
   return fetchApi<AnalysisRun | null>(`/repositories/${repositoryId}/latest-analysis`);
 }
 
-export async function getScorecard(
-  repositoryId: string
-): Promise<ScoreCard | null> {
+export async function getScorecard(repositoryId: string): Promise<ScoreCard | null> {
   return fetchApi<ScoreCard | null>(`/repositories/${repositoryId}/scorecard`);
 }
 
-export async function getAnalysisRuns(
-  repositoryId: string
-): Promise<AnalysisRun[]> {
+export async function getAnalysisRuns(repositoryId: string): Promise<AnalysisRun[]> {
   return fetchApi<AnalysisRun[]>(`/repositories/${repositoryId}/analysis-runs`);
 }
 
@@ -190,23 +184,17 @@ export async function getFullReport(runId: string): Promise<FullReport> {
   return fetchApi<FullReport>(`/analysis-runs/${runId}/full-report`);
 }
 
-export async function triggerAnalysis(
-  repositoryId: string
-): Promise<TriggerAnalysisResponse> {
+export async function triggerAnalysis(repositoryId: string): Promise<TriggerAnalysisResponse> {
   return fetchApi<TriggerAnalysisResponse>(`/repositories/${repositoryId}/analyze`, {
     method: "POST",
   });
 }
 
-export async function getWorkspaces(): Promise<
-  Array<{ id: string; name: string; slug: string }>
-> {
+export async function getWorkspaces(): Promise<Array<{ id: string; name: string; slug: string }>> {
   return fetchApi("/workspaces");
 }
 
-export async function getWorkspaceSummary(
-  workspaceId: string
-): Promise<WorkspaceSummary> {
+export async function getWorkspaceSummary(workspaceId: string): Promise<WorkspaceSummary> {
   return fetchApi<WorkspaceSummary>(`/workspaces/${workspaceId}/summary`);
 }
 
@@ -222,15 +210,11 @@ export interface WorkspaceMember {
   };
 }
 
-export async function getWorkspaceMembers(
-  workspaceId: string
-): Promise<WorkspaceMember[]> {
+export async function getWorkspaceMembers(workspaceId: string): Promise<WorkspaceMember[]> {
   return fetchApi<WorkspaceMember[]>(`/workspaces/${workspaceId}/members`);
 }
 
-export async function getMyWorkspaceRole(
-  workspaceId: string
-): Promise<{ role: string | null }> {
+export async function getMyWorkspaceRole(workspaceId: string): Promise<{ role: string | null }> {
   return fetchApi<{ role: string | null }>(`/workspaces/${workspaceId}/me`);
 }
 
@@ -274,9 +258,7 @@ export async function createExport(
   });
 }
 
-export async function listExports(
-  analysisRunId: string
-): Promise<ReportExport[]> {
+export async function listExports(analysisRunId: string): Promise<ReportExport[]> {
   return fetchApi<ReportExport[]>(`/analysis-runs/${analysisRunId}/exports`);
 }
 

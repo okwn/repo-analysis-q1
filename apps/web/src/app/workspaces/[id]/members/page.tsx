@@ -16,10 +16,7 @@ export default async function WorkspaceMembersPage({ params }: PageProps) {
   let summary: Awaited<ReturnType<typeof getWorkspaceSummary>>;
 
   try {
-    [summary, members] = await Promise.all([
-      getWorkspaceSummary(id),
-      getWorkspaceMembers(id),
-    ]);
+    [summary, members] = await Promise.all([getWorkspaceSummary(id), getWorkspaceMembers(id)]);
   } catch {
     notFound();
   }
@@ -27,10 +24,7 @@ export default async function WorkspaceMembersPage({ params }: PageProps) {
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-4">
-        <Link
-          href="/dashboard"
-          className="text-sm font-medium text-slate-500 hover:text-slate-900"
-        >
+        <Link href="/dashboard" className="text-sm font-medium text-slate-500 hover:text-slate-900">
           ← Dashboard
         </Link>
       </div>
@@ -60,20 +54,14 @@ export default async function WorkspaceMembersPage({ params }: PageProps) {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     {m.user.avatarUrl ? (
-                      <img
-                        src={m.user.avatarUrl}
-                        alt=""
-                        className="h-8 w-8 rounded-full"
-                      />
+                      <img src={m.user.avatarUrl} alt="" className="h-8 w-8 rounded-full" />
                     ) : (
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-600">
                         {(m.user.name ?? m.user.email).charAt(0).toUpperCase()}
                       </div>
                     )}
                     <div>
-                      <p className="font-medium text-slate-900">
-                        {m.user.name ?? m.user.email}
-                      </p>
+                      <p className="font-medium text-slate-900">{m.user.name ?? m.user.email}</p>
                       <p className="text-xs text-slate-500">{m.user.email}</p>
                     </div>
                   </div>

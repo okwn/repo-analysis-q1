@@ -43,12 +43,7 @@ export interface LogContext {
   [key: string]: unknown;
 }
 
-function formatEntry(
-  level: string,
-  message: string,
-  context?: LogContext,
-  meta?: object
-): string {
+function formatEntry(level: string, message: string, context?: LogContext, meta?: object): string {
   const metaObj =
     meta && Object.keys(meta).length > 0 ? (redact(meta) as Record<string, unknown>) : {};
   const entry = {

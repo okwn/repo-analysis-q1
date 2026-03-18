@@ -2,10 +2,7 @@ import { createAppAuth } from "@octokit/auth-app";
 import { Octokit } from "@octokit/rest";
 import { aggregateScores, createLogger } from "@repq1/shared";
 import { prisma } from "../prisma";
-import type {
-  ReadmeAnalysisResult,
-  StructureAnalysisResult,
-} from "@repq1/shared";
+import type { ReadmeAnalysisResult, StructureAnalysisResult } from "@repq1/shared";
 
 const logger = createLogger("repq1-worker").withContext({ job: "repo.analyze" });
 
@@ -26,7 +23,7 @@ function log(jobId: string, phase: string, msg: string, meta?: object): void {
 
 export async function processRepoAnalyze(
   jobId: string,
-  data: RepoAnalyzeJobData,
+  data: RepoAnalyzeJobData
 ): Promise<{ status: string; analysisRunId: string }> {
   const { repositoryId, analysisRunId, owner, repo, branch } = data;
 
@@ -50,10 +47,7 @@ export async function processRepoAnalyze(
 
   const installationId = run.repository.installation.installationId;
   const appId = parseInt(process.env.GITHUB_APP_ID ?? "0", 10);
-  const privateKey = (process.env.GITHUB_APP_PRIVATE_KEY ?? "").replace(
-    /\\n/g,
-    "\n",
-  );
+  const privateKey = (process.env.GITHUB_APP_PRIVATE_KEY ?? "").replace(/\\n/g, "\n");
   if (!appId || !privateKey) {
     throw new Error("GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY required");
   }
@@ -143,8 +137,7 @@ export async function processRepoAnalyze(
       }),
     });
     if (structureRes.ok) {
-      structureResult =
-        (await structureRes.json()) as StructureAnalysisResult;
+      structureResult = (await structureRes.json()) as StructureAnalysisResult;
     } else {
       log(jobId, "analyzing", "Structure analyzer failed", {
         status: structureRes.status,

@@ -4,17 +4,11 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 const AUTH_COOKIE = "repq1-user-id";
 const TOKEN_COOKIE = "repq1-access-token";
 
-export async function GET(
-  request: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
-) {
+export async function GET(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   return proxy(request, context);
 }
 
-export async function POST(
-  request: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
-) {
+export async function POST(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   return proxy(request, context);
 }
 
@@ -25,10 +19,7 @@ export async function PATCH(
   return proxy(request, context);
 }
 
-export async function PUT(
-  request: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
-) {
+export async function PUT(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   return proxy(request, context);
 }
 
@@ -39,10 +30,7 @@ export async function DELETE(
   return proxy(request, context);
 }
 
-async function proxy(
-  request: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
-) {
+async function proxy(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   const pathStr = path.join("/");
   const url = new URL(`/${pathStr}${request.nextUrl.search}`, BACKEND_URL);

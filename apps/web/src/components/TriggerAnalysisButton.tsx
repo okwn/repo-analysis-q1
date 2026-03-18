@@ -34,9 +34,7 @@ export function TriggerAnalysisButton({ repositoryId }: Props) {
       >
         {loading ? "Queuing..." : "Run analysis"}
       </button>
-      {error && (
-        <p className="text-xs text-rose-600">{error}</p>
-      )}
+      {error && <p className="text-xs text-rose-600">{error}</p>}
     </div>
   );
 }

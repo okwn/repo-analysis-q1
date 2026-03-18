@@ -46,11 +46,7 @@ export function ScoreBreakdown({ scoreCard }: ScoreBreakdownProps) {
           return (
             <div key={key} className="flex flex-col gap-1">
               <span className="text-xs font-medium text-slate-500">{label}</span>
-              <ScoreBadge
-                score={value}
-                size="md"
-                showLabel={!isRisk}
-              />
+              <ScoreBadge score={value} size="md" showLabel={!isRisk} />
             </div>
           );
         })}

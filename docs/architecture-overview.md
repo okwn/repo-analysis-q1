@@ -50,12 +50,12 @@ repo-analysis-q1/
 
 ## Service Responsibilities
 
-| Service | Stack | Responsibility |
-|---------|-------|----------------|
-| **web** | Next.js + TypeScript | User interface, dashboards, report visualization |
-| **api** | NestJS | REST API, orchestration, persistence, job queuing |
-| **worker** | TypeScript + BullMQ | Background job processing, calls analyzer |
-| **analyzer** | Python FastAPI | Heavy analysis logic (GitHub API, parsing, scoring) |
+| Service      | Stack                | Responsibility                                      |
+| ------------ | -------------------- | --------------------------------------------------- |
+| **web**      | Next.js + TypeScript | User interface, dashboards, report visualization    |
+| **api**      | NestJS               | REST API, orchestration, persistence, job queuing   |
+| **worker**   | TypeScript + BullMQ  | Background job processing, calls analyzer           |
+| **analyzer** | Python FastAPI       | Heavy analysis logic (GitHub API, parsing, scoring) |
 
 ## Data Flow
 

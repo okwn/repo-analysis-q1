@@ -52,9 +52,7 @@ export function ScheduleSelector({
         ))}
       </div>
       {nextRun && schedule !== "MANUAL" && (
-        <p className="text-xs text-slate-500">
-          Next run: {new Date(nextRun).toLocaleString()}
-        </p>
+        <p className="text-xs text-slate-500">Next run: {new Date(nextRun).toLocaleString()}</p>
       )}
     </div>
   );

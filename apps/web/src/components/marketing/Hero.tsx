@@ -8,9 +8,8 @@ export function Hero() {
           Repository intelligence for engineering teams
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
-          Repq1 analyzes your GitHub repositories for README quality, structure,
-          and technical debt. Get actionable reports that help teams ship with
-          confidence.
+          Repq1 analyzes your GitHub repositories for README quality, structure, and technical debt.
+          Get actionable reports that help teams ship with confidence.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link

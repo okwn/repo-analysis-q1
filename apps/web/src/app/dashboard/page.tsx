@@ -23,8 +23,7 @@ export default async function DashboardPage() {
   let recentRuns: Awaited<ReturnType<typeof getAnalysisRuns>>[] = [];
   let allFindings: Awaited<ReturnType<typeof getFullReport>>["findings"] = [];
 
-  let workspaceSummary: Awaited<ReturnType<typeof getWorkspaceSummary>> | null =
-    null;
+  let workspaceSummary: Awaited<ReturnType<typeof getWorkspaceSummary>> | null = null;
 
   try {
     repos = await getRepositories();
@@ -42,18 +41,14 @@ export default async function DashboardPage() {
   }
 
   if (repos.length > 0) {
-    const scorecards = await Promise.all(
-      repos.map((r) => getScorecard(r.id).catch(() => null))
-    );
+    const scorecards = await Promise.all(repos.map((r) => getScorecard(r.id).catch(() => null)));
     repos.forEach((r, i) => scorecardMap.set(r.id, scorecards[i]));
 
-    const runsPerRepo = await Promise.all(
-      repos.map((r) => getAnalysisRuns(r.id).catch(() => []))
-    );
+    const runsPerRepo = await Promise.all(repos.map((r) => getAnalysisRuns(r.id).catch(() => [])));
     recentRuns = runsPerRepo;
-    const merged = runsPerRepo.flat().sort(
-      (a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime()
-    );
+    const merged = runsPerRepo
+      .flat()
+      .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime());
 
     const latestWithReport = merged.find((r) => r.status === "COMPLETED");
     if (latestWithReport) {
@@ -71,24 +66,17 @@ export default async function DashboardPage() {
       ? Math.round(
           [...scorecardMap.values()]
             .filter((s): s is { overall: number } => s != null)
-            .reduce((a, s) => a + s.overall, 0) /
-            [...scorecardMap.values()].filter(Boolean).length
+            .reduce((a, s) => a + s.overall, 0) / [...scorecardMap.values()].filter(Boolean).length
         )
-  : null;
+      : null;
 
-  const criticalCount = allFindings.filter(
-    (f) => f.severity.toLowerCase() === "critical"
-  ).length;
+  const criticalCount = allFindings.filter((f) => f.severity.toLowerCase() === "critical").length;
 
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Dashboard
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Repository health and analysis overview
-        </p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+        <p className="mt-1 text-sm text-slate-500">Repository health and analysis overview</p>
       </div>
 
       {workspaceSummary && (
@@ -98,98 +86,74 @@ export default async function DashboardPage() {
       )}
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Repositories"
-          value={repos.length}
-          subtext="Tracked"
-        />
+        <StatCard label="Repositories" value={repos.length} subtext="Tracked" />
         <StatCard
           label="Avg. health"
           value={avgScore != null ? `${avgScore}` : "—"}
           subtext="Across analyzed repos"
         />
-        <StatCard
-          label="Critical findings"
-          value={criticalCount}
-          subtext="Requires attention"
-        />
+        <StatCard label="Critical findings" value={criticalCount} subtext="Requires attention" />
         <StatCard
           label="Last analyzed"
-          value={
-            recentRuns.flat().find((r) => r.status === "COMPLETED")
-              ? "Recent"
-              : "—"
-          }
+          value={recentRuns.flat().find((r) => r.status === "COMPLETED") ? "Recent" : "—"}
         />
       </section>
 
       <section className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">
-            Repositories
-          </h2>
+          <h2 className="mb-4 text-sm font-semibold text-slate-900">Repositories</h2>
           <RepositoryTable repositories={repos} scorecards={scorecardMap} />
         </div>
         <div>
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">
-            Top risks
-          </h2>
+          <h2 className="mb-4 text-sm font-semibold text-slate-900">Top risks</h2>
           <RiskSummaryCard findings={allFindings} limit={5} />
         </div>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">
-            Recent analysis runs
-          </h2>
-        {recentRuns.flat().length === 0 ? (
-          <EmptyState
-            title="No analysis runs"
-            description="Trigger an analysis from a repository page to see runs here."
-          />
-        ) : (
-          <div className="space-y-2">
-            {recentRuns
-              .flat()
-              .sort(
-                (a, b) =>
-                  new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime()
-              )
-              .slice(0, 5)
-              .map((run) => (
-                <Link
-                  key={run.id}
-                  href={`/repos/${run.repositoryId}?run=${run.id}`}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 transition hover:border-slate-300"
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`inline-flex rounded px-2 py-0.5 text-xs font-medium ${
-                        run.status === "COMPLETED"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : run.status === "FAILED"
-                            ? "bg-rose-100 text-rose-800"
-                            : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {run.status}
-                    </span>
-                    <span className="text-sm text-slate-600">
-                      {repos.find((r) => r.id === run.repositoryId)?.fullName ??
-                        run.repositoryId}
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      {new Date(run.startedAt).toLocaleDateString()}
-                    </span>
-                  </div>
-                  {run.scoreCard && (
-                    <ScoreBadge score={run.scoreCard.overall} size="sm" />
-                  )}
-                </Link>
-              ))}
-          </div>
-        )}
+          <h2 className="mb-4 text-sm font-semibold text-slate-900">Recent analysis runs</h2>
+          {recentRuns.flat().length === 0 ? (
+            <EmptyState
+              title="No analysis runs"
+              description="Trigger an analysis from a repository page to see runs here."
+            />
+          ) : (
+            <div className="space-y-2">
+              {recentRuns
+                .flat()
+                .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())
+                .slice(0, 5)
+                .map((run) => (
+                  <Link
+                    key={run.id}
+                    href={`/repos/${run.repositoryId}?run=${run.id}`}
+                    className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 transition hover:border-slate-300"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`inline-flex rounded px-2 py-0.5 text-xs font-medium ${
+                          run.status === "COMPLETED"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : run.status === "FAILED"
+                              ? "bg-rose-100 text-rose-800"
+                              : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {run.status}
+                      </span>
+                      <span className="text-sm text-slate-600">
+                        {repos.find((r) => r.id === run.repositoryId)?.fullName ?? run.repositoryId}
+                      </span>
+                      <span className="text-xs text-slate-400">
+                        {new Date(run.startedAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                    {run.scoreCard && <ScoreBadge score={run.scoreCard.overall} size="sm" />}
+                  </Link>
+                ))}
+            </div>
+          )}
         </div>
         <div>
           <ChartPlaceholder

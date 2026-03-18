@@ -31,9 +31,7 @@ export function ReportExamples() {
   return (
     <div className="space-y-8">
       <div className="text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Report examples
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Report examples</h2>
         <p className="mx-auto mt-2 max-w-xl text-slate-600">
           Scorecards and findings you get from each analysis run.
         </p>
@@ -41,16 +39,12 @@ export function ReportExamples() {
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="rounded-lg border border-slate-200 bg-white">
           <div className="border-b border-slate-200 px-4 py-3">
-            <h3 className="text-sm font-semibold text-slate-900">
-              Score breakdown
-            </h3>
+            <h3 className="text-sm font-semibold text-slate-900">Score breakdown</h3>
           </div>
           <div className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3">
             {MOCK_SCORES.map((s) => (
               <div key={s.label} className="flex flex-col gap-1">
-                <span className="text-xs font-medium text-slate-500">
-                  {s.label}
-                </span>
+                <span className="text-xs font-medium text-slate-500">{s.label}</span>
                 <ScoreBadge score={s.value} size="md" />
               </div>
             ))}
@@ -58,9 +52,7 @@ export function ReportExamples() {
         </div>
         <div className="rounded-lg border border-slate-200 bg-white">
           <div className="border-b border-slate-200 px-4 py-3">
-            <h3 className="text-sm font-semibold text-slate-900">
-              Sample findings
-            </h3>
+            <h3 className="text-sm font-semibold text-slate-900">Sample findings</h3>
           </div>
           <ul className="divide-y divide-slate-100">
             {MOCK_FINDINGS.map((f, i) => (
@@ -79,9 +71,7 @@ export function ReportExamples() {
                     {f.severity}
                   </span>
                 </div>
-                <span className="mt-1 block text-xs text-slate-500">
-                  {f.category}
-                </span>
+                <span className="mt-1 block text-xs text-slate-500">{f.category}</span>
               </li>
             ))}
           </ul>

@@ -17,34 +17,34 @@ rapor1.md’de belirlenen P0, P1 ve P2 iyileştirmeler uygulandı. Bu rapor, yap
 
 ### 2.1 P0 — Kritik (rapor1’deki öneriler)
 
-| Konu | Önce (rapor1) | Sonra (rapor2) |
-|------|----------------|----------------|
-| **Auth** | Sadece `X-User-Id`; production auth yok | JWT (`JWT_SECRET`), `Authorization: Bearer`; dev modda `DEV_ALLOW_DEV_USER` ile fallback |
-| **AnalysisController** | Guard yok | `AuthGuard`, `RepositoryAccessGuard`, `RepositoryRoleGuard`, `RepositoryOwnerRepoAccessGuard` tüm endpoint’lerde |
-| **POST /exports/:id/process** | Korumasız | `InternalApiKeyGuard`; worker `X-Internal-Api-Key` gönderiyor |
-| **repositories.findAll** | Boş `workspaceIds` → tüm repolar | `workspaceIds ?? []`; boş liste → `in: []` → hiç repo dönmez |
-| **Analyzer** | Auth/rate limit yok | `ANALYZER_API_KEY` ile doğrulama; SlowAPI 60/dk limit |
-| **Testler** | API/worker test yok | AuthService, InternalApiKeyGuard, RepositoriesService, ExportsService unit testleri |
+| Konu                          | Önce (rapor1)                           | Sonra (rapor2)                                                                                                   |
+| ----------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Auth**                      | Sadece `X-User-Id`; production auth yok | JWT (`JWT_SECRET`), `Authorization: Bearer`; dev modda `DEV_ALLOW_DEV_USER` ile fallback                         |
+| **AnalysisController**        | Guard yok                               | `AuthGuard`, `RepositoryAccessGuard`, `RepositoryRoleGuard`, `RepositoryOwnerRepoAccessGuard` tüm endpoint’lerde |
+| **POST /exports/:id/process** | Korumasız                               | `InternalApiKeyGuard`; worker `X-Internal-Api-Key` gönderiyor                                                    |
+| **repositories.findAll**      | Boş `workspaceIds` → tüm repolar        | `workspaceIds ?? []`; boş liste → `in: []` → hiç repo dönmez                                                     |
+| **Analyzer**                  | Auth/rate limit yok                     | `ANALYZER_API_KEY` ile doğrulama; SlowAPI 60/dk limit                                                            |
+| **Testler**                   | API/worker test yok                     | AuthService, InternalApiKeyGuard, RepositoriesService, ExportsService unit testleri                              |
 
 ### 2.2 P1 — Önemli
 
-| Konu | Önce | Sonra |
-|------|------|-------|
-| **API/worker testler** | Yok | Unit testler eklendi (auth, guard, repositories, exports) |
-| **CORS** | Production’da sıkı değil | Production’da `CORS_ORIGIN` zorunlu; yoksa startup hatası |
-| **PDF export** | Placeholder (markdown döndürüyor) | PDF seçeneği kaldırıldı; API/UI sadece json/markdown; “PDF planned” |
-| **Worker Prisma** | Her processor kendi `PrismaClient` | `apps/worker/src/prisma.ts` singleton; tüm processor’lar paylaşıyor |
-| **Naming/contract** | AnalysisStatus vs doküman uyumsuz | `endpoints.md` güncellendi; AnalysisStatus değerleri dokümante edildi |
-| **/analyze/score** | Mock; API kullanıyordu | API artık readme+structure+aggregate kullanıyor; analyzer endpoint deprecated |
+| Konu                   | Önce                               | Sonra                                                                         |
+| ---------------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
+| **API/worker testler** | Yok                                | Unit testler eklendi (auth, guard, repositories, exports)                     |
+| **CORS**               | Production’da sıkı değil           | Production’da `CORS_ORIGIN` zorunlu; yoksa startup hatası                     |
+| **PDF export**         | Placeholder (markdown döndürüyor)  | PDF seçeneği kaldırıldı; API/UI sadece json/markdown; “PDF planned”           |
+| **Worker Prisma**      | Her processor kendi `PrismaClient` | `apps/worker/src/prisma.ts` singleton; tüm processor’lar paylaşıyor           |
+| **Naming/contract**    | AnalysisStatus vs doküman uyumsuz  | `endpoints.md` güncellendi; AnalysisStatus değerleri dokümante edildi         |
+| **/analyze/score**     | Mock; API kullanıyordu             | API artık readme+structure+aggregate kullanıyor; analyzer endpoint deprecated |
 
 ### 2.3 P2 — Polish
 
-| Konu | Önce | Sonra |
-|------|------|-------|
-| **issuePrHealth** | Sabit 0 | `computeIssuePrHealth()`: contributing, issue template sinyallerinden proxy skor |
-| **Docs–kod senkronizasyonu** | Eksik | endpoints.md, production-readiness-checklist, CONTRIBUTING, SECURITY güncellendi |
-| **Release hygiene** | Kısmen | README, CONTRIBUTING, SECURITY güncellendi; env değişkenleri dokümante edildi |
-| **rapor2** | — | Bu rapor |
+| Konu                         | Önce    | Sonra                                                                            |
+| ---------------------------- | ------- | -------------------------------------------------------------------------------- |
+| **issuePrHealth**            | Sabit 0 | `computeIssuePrHealth()`: contributing, issue template sinyallerinden proxy skor |
+| **Docs–kod senkronizasyonu** | Eksik   | endpoints.md, production-readiness-checklist, CONTRIBUTING, SECURITY güncellendi |
+| **Release hygiene**          | Kısmen  | README, CONTRIBUTING, SECURITY güncellendi; env değişkenleri dokümante edildi    |
+| **rapor2**                   | —       | Bu rapor                                                                         |
 
 ---
 
@@ -71,15 +71,15 @@ rapor1.md’de belirlenen P0, P1 ve P2 iyileştirmeler uygulandı. Bu rapor, yap
 
 ## 4. Release Hazırlığı Yeniden Değerlendirmesi
 
-| Seviye | rapor1 | rapor2 |
-|--------|--------|--------|
-| Demo | ✅ | ✅ |
-| Alpha | ✅ | ✅ |
-| Beta | ⚠️ Auth, test, güvenlik eksik | ✅ Auth, guard’lar, temel testler mevcut |
-| Internal tool | ✅ | ✅ |
-| Early release | ⚠️ Dikkatli | ✅ Uygun |
-| Production candidate | ❌ | ⚠️ Eksikler azaldı; CORS, JWT, internal key zorunlu |
-| Public launch | ❌ | ⚠️ OAuth/SSO yok; daha fazla test ve izleme önerilir |
+| Seviye               | rapor1                        | rapor2                                               |
+| -------------------- | ----------------------------- | ---------------------------------------------------- |
+| Demo                 | ✅                            | ✅                                                   |
+| Alpha                | ✅                            | ✅                                                   |
+| Beta                 | ⚠️ Auth, test, güvenlik eksik | ✅ Auth, guard’lar, temel testler mevcut             |
+| Internal tool        | ✅                            | ✅                                                   |
+| Early release        | ⚠️ Dikkatli                   | ✅ Uygun                                             |
+| Production candidate | ❌                            | ⚠️ Eksikler azaldı; CORS, JWT, internal key zorunlu  |
+| Public launch        | ❌                            | ⚠️ OAuth/SSO yok; daha fazla test ve izleme önerilir |
 
 **Puan:** Beta seviyesine yakın. Internal ve early adopter kullanımı için uygun. Genel production için CORS, JWT, internal key ve analyzer key doğru yapılandırılmalı.
 
@@ -112,14 +112,14 @@ rapor1.md’de belirlenen P0, P1 ve P2 iyileştirmeler uygulandı. Bu rapor, yap
 
 ## 7. Önerilen Sonraki Adımlar
 
-| Öncelik | Aksiyon |
-|---------|---------|
-| P1 | `AnalyzerService.analyzeScore` kaldır veya sadece header’ları düzelt |
-| P1 | Auth ve export için controller/integration testleri ekle |
-| P2 | Worker için unit testler |
-| P2 | `endpoints.md`’e auth ve rate limit detayları ekle |
-| P3 | OAuth/SSO entegrasyonu |
-| P3 | PDF export implementasyonu |
+| Öncelik | Aksiyon                                                              |
+| ------- | -------------------------------------------------------------------- |
+| P1      | `AnalyzerService.analyzeScore` kaldır veya sadece header’ları düzelt |
+| P1      | Auth ve export için controller/integration testleri ekle             |
+| P2      | Worker için unit testler                                             |
+| P2      | `endpoints.md`’e auth ve rate limit detayları ekle                   |
+| P3      | OAuth/SSO entegrasyonu                                               |
+| P3      | PDF export implementasyonu                                           |
 
 ---
 

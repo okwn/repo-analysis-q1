@@ -16,9 +16,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   const label = status.charAt(0) + status.slice(1).toLowerCase();
 
   return (
-    <span
-      className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ${style}`}
-    >
+    <span className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ${style}`}>
       {label}
     </span>
   );

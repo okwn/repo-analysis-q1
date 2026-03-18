@@ -29,9 +29,7 @@ function ExportStatusBadge({ status }: { status: string }) {
   const style = STATUS_STYLES[status] ?? "bg-slate-100 text-slate-600";
   const label = status.charAt(0) + status.slice(1).toLowerCase();
   return (
-    <span
-      className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ${style}`}
-    >
+    <span className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ${style}`}>
       {label}
     </span>
   );
@@ -57,9 +55,7 @@ export function ExportReportActions({ analysisRunId }: Props) {
   }, [fetchExports]);
 
   // Poll when there are pending/processing exports
-  const hasInProgress = exports.some(
-    (e) => e.status === "PENDING" || e.status === "PROCESSING"
-  );
+  const hasInProgress = exports.some((e) => e.status === "PENDING" || e.status === "PROCESSING");
   useEffect(() => {
     if (!hasInProgress) return;
     const id = setInterval(fetchExports, 2000);

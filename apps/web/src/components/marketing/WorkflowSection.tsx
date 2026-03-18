@@ -2,7 +2,8 @@ const STEPS = [
   {
     step: 1,
     title: "Connect",
-    description: "Link your GitHub org or repos via our GitHub App. Repositories sync automatically.",
+    description:
+      "Link your GitHub org or repos via our GitHub App. Repositories sync automatically.",
   },
   {
     step: 2,
@@ -22,9 +23,7 @@ export function WorkflowSection() {
   return (
     <div className="space-y-8">
       <div className="text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-          How it works
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">How it works</h2>
         <p className="mx-auto mt-2 max-w-xl text-slate-600">
           Simple workflow: connect, analyze, act on findings.
         </p>

@@ -14,10 +14,7 @@ export function HeaderAuth() {
 
   return (
     <div className="flex items-center gap-4">
-      <Link
-        href="/auth/dev"
-        className="text-sm font-medium text-slate-500 hover:text-slate-900"
-      >
+      <Link href="/auth/dev" className="text-sm font-medium text-slate-500 hover:text-slate-900">
         Switch user
       </Link>
       <button

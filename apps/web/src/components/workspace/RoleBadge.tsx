@@ -14,9 +14,7 @@ export function RoleBadge({ role }: RoleBadgeProps) {
   const label = role.charAt(0) + role.slice(1).toLowerCase();
 
   return (
-    <span
-      className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ${style}`}
-    >
+    <span className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ${style}`}>
       {label}
     </span>
   );

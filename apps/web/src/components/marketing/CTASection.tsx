@@ -8,8 +8,7 @@ export function CTASection() {
           Ready to improve your repos?
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-slate-600">
-          Connect your GitHub, run an analysis, and get actionable insights in
-          minutes.
+          Connect your GitHub, run an analysis, and get actionable insights in minutes.
         </p>
         <div className="mt-8">
           <Link

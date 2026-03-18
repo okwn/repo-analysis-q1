@@ -11,12 +11,7 @@ function getScoreColor(score: number): string {
   return "bg-rose-100 text-rose-800 border-rose-200";
 }
 
-export function ScoreBadge({
-  score,
-  label,
-  size = "md",
-  showLabel = false,
-}: ScoreBadgeProps) {
+export function ScoreBadge({ score, label, size = "md", showLabel = false }: ScoreBadgeProps) {
   const color = getScoreColor(score);
   const sizeClasses =
     size === "sm"
@@ -31,9 +26,7 @@ export function ScoreBadge({
       title={label}
     >
       {score}
-      {showLabel && label && (
-        <span className="ml-1.5 font-normal opacity-90">/ 100</span>
-      )}
+      {showLabel && label && <span className="ml-1.5 font-normal opacity-90">/ 100</span>}
     </span>
   );
 }

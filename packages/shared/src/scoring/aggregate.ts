@@ -2,10 +2,7 @@
  * Deterministic score aggregation - pure functions for use in API and worker.
  */
 
-import type {
-  ReadmeAnalysisResult,
-  StructureAnalysisResult,
-} from "../dto";
+import type { ReadmeAnalysisResult, StructureAnalysisResult } from "../dto";
 
 export interface AggregatedScoreCard {
   overall: number;
@@ -22,7 +19,7 @@ export interface AggregatedScoreCard {
 
 export function aggregateScores(
   readme: ReadmeAnalysisResult | null,
-  structure: StructureAnalysisResult | null,
+  structure: StructureAnalysisResult | null
 ): AggregatedScoreCard {
   const readmeScore = readme ? readme.overallScore : 0;
   const structureScore = structure ? structure.structureScore : 0;
@@ -30,15 +27,8 @@ export function aggregateScores(
   const maintainabilityRaw = structure ? structure.maintainabilityScore : 50;
 
   const docsScore = computeDocsScore(readme);
-  const maintainabilityScore = computeMaintainabilityScore(
-    readme,
-    structure,
-    maintainabilityRaw,
-  );
-  const deliveryReadinessScore = computeDeliveryReadinessScore(
-    structure,
-    techDebtScore,
-  );
+  const maintainabilityScore = computeMaintainabilityScore(readme, structure, maintainabilityRaw);
+  const deliveryReadinessScore = computeDeliveryReadinessScore(structure, techDebtScore);
   const collaborationScore = computeCollaborationScore(readme, structure);
   const riskScore = computeRiskScore(readme, structure, techDebtScore);
 
@@ -47,7 +37,7 @@ export function aggregateScores(
       maintainabilityScore * 0.25 +
       deliveryReadinessScore * 0.25 +
       collaborationScore * 0.2 +
-      (100 - riskScore) * 0.1,
+      (100 - riskScore) * 0.1
   );
 
   const issuePrHealth = computeIssuePrHealth(readme, structure);
@@ -77,7 +67,7 @@ function clamp(n: number): number {
  */
 function computeIssuePrHealth(
   readme: ReadmeAnalysisResult | null,
-  structure: StructureAnalysisResult | null,
+  structure: StructureAnalysisResult | null
 ): number {
   let score = 50;
   if (readme?.contributionGuidanceScore != null && readme.contributionGuidanceScore > 0) {
@@ -86,7 +76,7 @@ function computeIssuePrHealth(
   const hasContrib = structure?.detectedPatterns?.includes("has_contributing");
   if (hasContrib) score += 15;
   const hasIssueTemplate = structure?.detectedPatterns?.some(
-    (p) => p.includes("issue") || p.includes("template"),
+    (p) => p.includes("issue") || p.includes("template")
   );
   if (hasIssueTemplate) score += 10;
   return Math.min(100, Math.round(score));
@@ -110,7 +100,7 @@ function computeDocsScore(readme: ReadmeAnalysisResult | null): number {
 function computeMaintainabilityScore(
   readme: ReadmeAnalysisResult | null,
   structure: StructureAnalysisResult | null,
-  structureMaintainability: number,
+  structureMaintainability: number
 ): number {
   let score = structureMaintainability;
   if (readme?.maintenanceSignalsScore != null) {
@@ -124,7 +114,7 @@ function computeMaintainabilityScore(
 
 function computeDeliveryReadinessScore(
   structure: StructureAnalysisResult | null,
-  techDebtScore: number,
+  techDebtScore: number
 ): number {
   if (!structure) return techDebtScore;
   const hasTests = structure.testPresenceScore > 0;
@@ -137,7 +127,7 @@ function computeDeliveryReadinessScore(
 
 function computeCollaborationScore(
   readme: ReadmeAnalysisResult | null,
-  structure: StructureAnalysisResult | null,
+  structure: StructureAnalysisResult | null
 ): number {
   let score = 50;
   if (readme?.contributionGuidanceScore != null) {
@@ -154,7 +144,7 @@ function computeCollaborationScore(
 function computeRiskScore(
   readme: ReadmeAnalysisResult | null,
   structure: StructureAnalysisResult | null,
-  techDebtScore: number,
+  techDebtScore: number
 ): number {
   let risk = 100 - techDebtScore;
   const criticalFindings =
