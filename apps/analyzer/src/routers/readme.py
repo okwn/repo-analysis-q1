@@ -2,8 +2,8 @@
 
 from fastapi import APIRouter, Request
 
-from src.readme import ReadmeAnalysisRequest, ReadmeAnalysisResult, ReadmeScoringEngine
 from src.limiter import limiter
+from src.readme import ReadmeAnalysisRequest, ReadmeAnalysisResult, ReadmeScoringEngine
 
 router = APIRouter(prefix="/analyze", tags=["analyze"])
 

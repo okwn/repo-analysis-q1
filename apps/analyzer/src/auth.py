@@ -1,6 +1,7 @@
 """API key auth for analyzer. When ANALYZER_API_KEY is set, require it."""
 
 import os
+
 from fastapi import Header, HTTPException
 
 

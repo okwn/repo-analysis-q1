@@ -4,7 +4,8 @@ README scoring engine - orchestrates analysis.
 Keeps scoring logic separate from API routes. Easily extensible for AI-assisted scoring.
 """
 
-from src.readme.models import ReadmeAnalysisRequest, ReadmeAnalysisResult, SectionCoverage
+from src.readme.findings import generate_findings, generate_recommendations
+from src.readme.models import ReadmeAnalysisRequest, ReadmeAnalysisResult
 from src.readme.scoring import (
     _compute_confidence,
     _compute_overall,
@@ -17,7 +18,6 @@ from src.readme.scoring import (
     _score_section_coverage,
     _score_usage_examples,
 )
-from src.readme.findings import generate_findings, generate_recommendations
 
 
 class ReadmeScoringEngine:

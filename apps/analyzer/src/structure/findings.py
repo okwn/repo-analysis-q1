@@ -4,18 +4,18 @@ import uuid
 
 from src.structure.models import StructureFinding
 from src.structure.utils import (
-    SRC_PATTERNS,
-    TEST_PATTERNS,
-    DOCS_PATTERNS,
     CI_PATTERNS,
     CONTRIB_PATTERNS,
+    DOCS_PATTERNS,
     ENV_EXAMPLE_PATTERNS,
     LICENSE_PATTERNS,
-    path_contains_any,
-    path_matches_any,
+    SRC_PATTERNS,
+    TEST_PATTERNS,
     count_root_files,
     find_oversized_dirs,
     has_duplicate_config,
+    path_contains_any,
+    path_matches_any,
 )
 
 
@@ -151,7 +151,7 @@ def generate_findings(
                 id=_make_id("structure"),
                 severity="info",
                 title="Oversized directory",
-                description=f"Directory(ies) with many direct children: {', '.join(oversized[:3])}.",
+                description=f"Directory(ies) with many children: {', '.join(oversized[:3])}.",
                 recommendation="Consider splitting into subdirectories.",
                 evidence=f"Directories with 50+ children: {oversized}",
             )
@@ -180,8 +180,8 @@ def generate_findings(
                 id=_make_id("structure"),
                 severity="info",
                 title="Sparse repository structure",
-                description="Very few files and no package manager detected. May indicate abandoned or minimal repo.",
-                recommendation="Add package manifest (package.json, pyproject.toml) if this is a code project.",
+                description="Very few files and no package manager. May indicate minimal repo.",
+                recommendation="Add package manifest (package.json, pyproject.toml) if applicable.",
                 evidence=f"Only {len(paths)} paths, no package.json/pyproject.toml/setup.py.",
             )
         )

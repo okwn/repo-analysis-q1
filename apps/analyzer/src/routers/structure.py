@@ -2,8 +2,8 @@
 
 from fastapi import APIRouter, Request
 
-from src.structure import StructureAnalysisRequest, StructureScoringEngine
 from src.limiter import limiter
+from src.structure import StructureAnalysisRequest, StructureScoringEngine
 
 router = APIRouter(prefix="/analyze", tags=["analyze"])
 

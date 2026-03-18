@@ -5,9 +5,9 @@ Transparent, deterministic scoring. Designed for easy extension with AI-assisted
 """
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
-from src.readme.models import ReadmeFinding, SectionCoverage
+from src.readme.models import SectionCoverage
 
 
 @dataclass
@@ -31,7 +31,7 @@ def _extract_context(content: str) -> ScoringContext:
     """Extract scoring context from raw README content."""
     content_stripped = content.strip()
     content_lower = content_stripped.lower()
-    lines = [l.strip() for l in content_stripped.splitlines() if l.strip()]
+    lines = [line.strip() for line in content_stripped.splitlines() if line.strip()]
 
     headings: list[str] = []
     heading_levels: dict[str, int] = {}
@@ -81,6 +81,23 @@ def _has_section(ctx: ScoringContext, *keywords: str) -> bool:
     return False
 
 
+def _has_project_purpose(ctx: ScoringContext) -> bool:
+    """Detect project purpose: explicit section or intro paragraph after title."""
+    if _has_section(ctx, "about", "description", "overview", "intro", "purpose"):
+        return True
+    # Common pattern: title + short descriptive paragraph before first ##
+    if not ctx.lines:
+        return False
+    intro_word_count = 0
+    for line in ctx.lines:
+        stripped = line.strip()
+        if stripped.startswith("##"):
+            break
+        if not stripped.startswith("#") and stripped:
+            intro_word_count += len(stripped.split())
+    return intro_word_count >= 5
+
+
 def _score_section_coverage(ctx: ScoringContext) -> SectionCoverage:
     """Detect which sections are present."""
     has_title = bool(ctx.lines and ctx.lines[0] and not ctx.lines[0].startswith("#"))
@@ -88,7 +105,7 @@ def _score_section_coverage(ctx: ScoringContext) -> SectionCoverage:
         has_title = True
     return SectionCoverage(
         title_present=has_title,
-        project_purpose=_has_section(ctx, "about", "description", "overview", "intro", "purpose"),
+        project_purpose=_has_project_purpose(ctx),
         installation=_has_section(ctx, "install", "setup", "getting started", "quick start"),
         usage_examples=_has_section(ctx, "usage", "example", "quick start", "how to"),
         configuration=_has_section(ctx, "config", "configuration", "options", "env", ".env"),

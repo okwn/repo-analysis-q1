@@ -4,18 +4,18 @@ Structure scoring engine - orchestrates analysis.
 Deterministic, heuristic-based. Extensible for deeper analysis later.
 """
 
+from src.structure.findings import generate_findings, generate_recommendations
 from src.structure.models import StructureAnalysisRequest, StructureAnalysisResult
 from src.structure.scoring import (
-    _score_structure,
-    _score_organization,
-    _score_test_presence,
-    _score_config_hygiene,
-    _score_maintainability,
-    _score_technical_debt,
     _compute_confidence,
     _detect_patterns,
+    _score_config_hygiene,
+    _score_maintainability,
+    _score_organization,
+    _score_structure,
+    _score_technical_debt,
+    _score_test_presence,
 )
-from src.structure.findings import generate_findings, generate_recommendations
 
 
 class StructureScoringEngine:

@@ -5,24 +5,21 @@ Deterministic heuristics. No AST parsing.
 """
 
 from src.structure.utils import (
-    SRC_PATTERNS,
-    TEST_PATTERNS,
-    DOCS_PATTERNS,
     CI_PATTERNS,
     CONFIG_PATTERNS,
-    LICENSE_PATTERNS,
     CONTRIB_PATTERNS,
+    DOCS_PATTERNS,
     ENV_EXAMPLE_PATTERNS,
-    LOCKFILE_PATTERNS,
     GITIGNORE,
-    README_PATTERNS,
-    LEGACY_PATTERNS,
+    LICENSE_PATTERNS,
+    LOCKFILE_PATTERNS,
+    SRC_PATTERNS,
+    TEST_PATTERNS,
+    count_root_files,
+    find_oversized_dirs,
+    has_duplicate_config,
     path_contains_any,
     path_matches_any,
-    count_root_files,
-    get_top_level_dirs,
-    has_duplicate_config,
-    find_oversized_dirs,
 )
 
 

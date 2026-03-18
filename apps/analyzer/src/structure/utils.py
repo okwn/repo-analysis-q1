@@ -3,7 +3,6 @@
 import re
 from pathlib import Path
 
-
 # Common directory patterns
 SRC_PATTERNS = ("src", "lib", "source", "app", "packages")
 TEST_PATTERNS = ("test", "tests", "__tests__", "spec", "specs", "e2e", "cypress")
@@ -16,7 +15,9 @@ SCRIPT_PATTERNS = ("script", "scripts", "bin", "tools")
 LICENSE_PATTERNS = ("license", "licence", "copying")
 CONTRIB_PATTERNS = ("contributing", "contribute", "contrib")
 ENV_EXAMPLE_PATTERNS = (".env.example", ".env.sample", "env.example", "env.sample")
-LOCKFILE_PATTERNS = ("package-lock.json", "yarn.lock", "pnpm-lock.yaml", "cargo.lock", "poetry.lock")
+LOCKFILE_PATTERNS = (
+    "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "cargo.lock", "poetry.lock"
+)
 GITIGNORE = ".gitignore"
 README_PATTERNS = ("readme", "readme.md", "readme.txt")
 

@@ -4,8 +4,8 @@ from datetime import datetime
 
 from fastapi import APIRouter, Request
 
-from src.schemas import Finding, ScoreRequest, ScoreResult
 from src.limiter import limiter
+from src.schemas import Finding, ScoreRequest, ScoreResult
 
 router = APIRouter(prefix="/analyze", tags=["analyze"])
 

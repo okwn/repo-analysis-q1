@@ -18,7 +18,7 @@
     "lint:fix": "pnpm run -r lint:fix",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
-    "typecheck": "pnpm run -r typecheck",
+    "typecheck": "pnpm --filter @repq1/shared build && pnpm run -r typecheck",
     "test": "pnpm run -r test",
     "clean": "pnpm run -r clean && rimraf node_modules",
     "docker:up": "docker-compose up -d",

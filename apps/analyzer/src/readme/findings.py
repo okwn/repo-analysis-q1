@@ -1,6 +1,7 @@
 """Generate findings from README analysis."""
 
 import uuid
+
 from src.readme.models import ReadmeFinding, SectionCoverage
 
 
@@ -36,7 +37,7 @@ def generate_findings(
                 severity="warning",
                 title="Missing installation instructions",
                 description="No installation or setup section was detected.",
-                recommendation="Add an Installation or Getting Started section with step-by-step setup.",
+                recommendation="Add an Installation or Getting Started section with setup steps.",
                 evidence="No heading matching 'install', 'setup', or 'getting started'.",
             )
         )
@@ -136,6 +137,6 @@ def generate_recommendations(
     if overall_score < 60:
         recs.append("Review README structure and completeness.")
     if not recs:
-        recs.append("README structure looks solid. Consider adding architecture overview if applicable.")
+        recs.append("README structure looks solid. Consider adding architecture overview.")
 
     return recs
