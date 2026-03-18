@@ -1,0 +1,284 @@
+// Repq1 - Production Database Schema
+// PostgreSQL with Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// Enums
+// =============================================================================
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+enum AnalysisStatus {
+  QUEUED
+  SYNCING
+  ANALYZING
+  SCORING
+  COMPLETED
+  FAILED
+}
+
+enum FindingSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum ReportExportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ScheduleType {
+  MANUAL
+  DAILY
+  WEEKLY
+}
+
+// =============================================================================
+// User & Workspace
+// =============================================================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workspaceMemberships WorkspaceMember[]
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members       WorkspaceMember[]
+  installations GithubInstallation[]
+  invites       WorkspaceInvite[]
+}
+
+model WorkspaceMember {
+  id          String        @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(MEMBER)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invites   WorkspaceInvite[] @relation("invitedBy")
+
+  @@unique([workspaceId, userId])
+  @@index([workspaceId])
+  @@index([userId])
+}
+
+// Placeholder for future invite flow
+model WorkspaceInvite {
+  id          String        @id @default(cuid())
+  workspaceId String
+  email       String
+  role        WorkspaceRole  @default(MEMBER)
+  invitedById String
+  status      String        @default("PENDING") // PENDING | ACCEPTED | EXPIRED
+  expiresAt   DateTime
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedBy WorkspaceMember @relation("invitedBy", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, email])
+  @@index([workspaceId])
+  @@index([email])
+}
+
+// =============================================================================
+// GitHub Integration
+// =============================================================================
+
+model GithubInstallation {
+  id                String   @id @default(cuid())
+  installationId    Int      @unique // GitHub App installation ID
+  workspaceId       String
+  accountLogin      String
+  accountType       String   // User | Organization
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  repositories Repository[]
+
+  @@index([workspaceId])
+}
+
+// =============================================================================
+// Repository & Analysis
+// =============================================================================
+
+model Repository {
+  id                   String       @id @default(cuid())
+  installationId       String
+  externalId           String       // GitHub node ID
+  owner                String
+  name                 String
+  fullName             String
+  defaultBranch        String       @default("main")
+  url                  String
+  description         String?
+  stars                Int?
+  lastSyncedAt         DateTime?
+  scheduleType         ScheduleType @default(MANUAL)
+  nextRunAt            DateTime?
+  lastRunAt            DateTime?
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  installation GithubInstallation @relation(fields: [installationId], references: [id], onDelete: Cascade)
+  analysisRuns AnalysisRun[]
+
+  @@unique([installationId, fullName])
+  @@index([installationId])
+  @@index([owner, name])
+  @@index([nextRunAt])
+  @@index([scheduleType])
+}
+
+model AnalysisRun {
+  id            String         @id @default(cuid())
+  repositoryId  String
+  status        AnalysisStatus @default(QUEUED)
+  startedAt     DateTime       @default(now())
+  completedAt   DateTime?
+  error         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  repository  Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  scoreCard   ScoreCard?
+  findings    Finding[]
+  jobExecutions JobExecution[]
+  reportExports ReportExport[]
+
+  @@index([repositoryId])
+  @@index([status])
+}
+
+model ScoreCard {
+  id                    String   @id @default(cuid())
+  analysisRunId         String   @unique
+  overall               Int
+  readme                Int
+  structure             Int
+  issuePrHealth         Int
+  technicalDebt         Int
+  docsScore             Int?
+  maintainabilityScore  Int?
+  deliveryReadinessScore Int?
+  collaborationScore   Int?
+  riskScore             Int?
+  analyzedAt            DateTime
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  analysisRun AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+}
+
+model Finding {
+  id            String         @id @default(cuid())
+  analysisRunId String
+  category      String         // readme | structure | issues | technical_debt
+  severity      FindingSeverity
+  title         String
+  description   String
+  suggestion    String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  analysisRun AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+
+  @@index([analysisRunId])
+}
+
+// =============================================================================
+// Jobs & Exports
+// =============================================================================
+
+model JobExecution {
+  id            String   @id @default(cuid())
+  analysisRunId String
+  jobName       String   // repo.sync | repo.analyze | report.generate
+  jobId         String   // BullMQ job ID
+  status        String   // completed | failed
+  startedAt     DateTime @default(now())
+  completedAt   DateTime?
+  error         String?
+  attemptCount  Int      @default(1)
+  metadata      Json?    // failure details, partial results
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  analysisRun AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+
+  @@index([analysisRunId])
+  @@index([jobId])
+}
+
+model ReportExport {
+  id            String             @id @default(cuid())
+  analysisRunId String
+  status        ReportExportStatus @default(PENDING)
+  format        String             // json | markdown | pdf
+  url           String?            // S3/storage URL when completed (PDF)
+  content       String?            // Inline content for json/markdown
+  error         String?            // Error message when failed
+  completedAt   DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  analysisRun AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+
+  @@index([analysisRunId])
+}
+
+// =============================================================================
+// Webhook Delivery Logs
+// =============================================================================
+
+model WebhookDelivery {
+  id            String   @id @default(cuid())
+  deliveryId    String   @unique // X-GitHub-Delivery
+  event         String
+  action        String?
+  installationId Int?     // GitHub installation ID from payload
+  payload       Json     // Minimal payload snapshot
+  processed     Boolean  @default(false)
+  processedAt   DateTime?
+  error         String?
+  createdAt     DateTime @default(now())
+
+  @@index([deliveryId])
+  @@index([event])
+  @@index([installationId])
+  @@index([createdAt])
+}

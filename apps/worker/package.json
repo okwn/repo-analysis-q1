@@ -1,0 +1,31 @@
+{
+  "name": "@repq1/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "prisma generate --schema=../api/prisma/schema.prisma && tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src --max-warnings 0",
+    "lint:fix": "eslint src --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "echo 'Worker - no tests yet'",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@octokit/auth-app": "^6.0.2",
+    "@octokit/rest": "^20.0.2",
+    "@prisma/client": "^5.22.0",
+    "@repq1/shared": "workspace:*",
+    "bullmq": "^5.4.0",
+    "ioredis": "^5.4.1"
+  },
+  "devDependencies": {
+    "@repq1/config": "workspace:*",
+    "eslint": "^9.13.0",
+    "@types/node": "^20.12.12",
+    "rimraf": "^5.0.5",
+    "tsx": "^4.10.5",
+    "typescript": "^5.4.2"
+  }
+}

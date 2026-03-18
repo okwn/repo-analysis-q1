@@ -1,0 +1,100 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: repq1-postgres
+    environment:
+      POSTGRES_USER: repq1
+      POSTGRES_PASSWORD: repq1_dev
+      POSTGRES_DB: repq1
+    ports:
+      - "5432:5432"
+    volumes:
+      - repq1_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repq1 -d repq1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: repq1-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - repq1_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: repq1-api
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://repq1:repq1_dev@postgres:5432/repq1
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      ANALYZER_URL: http://analyzer:8000
+      DEV_ALLOW_DEV_USER: "true"
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-repq1-internal-dev-key}
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    container_name: repq1-worker
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://repq1:repq1_dev@postgres:5432/repq1
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      ANALYZER_URL: http://analyzer:8000
+      API_URL: http://api:3001
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-repq1-internal-dev-key}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_started
+
+  analyzer:
+    build:
+      context: .
+      dockerfile: apps/analyzer/Dockerfile
+    container_name: repq1-analyzer
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://api:3001
+    container_name: repq1-web
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://api:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  repq1_postgres_data:
+  repq1_redis_data:

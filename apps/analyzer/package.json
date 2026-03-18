@@ -1,0 +1,15 @@
+{
+  "name": "@repq1/analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Python FastAPI analyzer service - run via Makefile or directly",
+  "scripts": {
+    "dev": "uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000",
+    "test": "uv run pytest tests/ -v",
+    "lint": "uv run ruff check src",
+    "lint:fix": "uv run ruff check src --fix",
+    "build": "echo 'Python package - no build'",
+    "typecheck": "echo 'Python package - no typecheck'",
+    "clean": "echo 'Python package - no clean'"
+  }
+}

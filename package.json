@@ -1,0 +1,41 @@
+{
+  "name": "repo-analysis-q1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repq1 - GitHub repository intelligence platform",
+  "scripts": {
+    "dev": "pnpm run -r --parallel dev",
+    "dev:web": "pnpm --filter @repq1/web dev",
+    "dev:api": "pnpm --filter @repq1/api start:dev",
+    "dev:worker": "pnpm --filter @repq1/worker dev",
+    "dev:analyzer": "pnpm --filter @repq1/analyzer dev",
+    "build": "pnpm run -r build",
+    "build:web": "pnpm --filter @repq1/web build",
+    "build:api": "pnpm --filter @repq1/api build",
+    "build:worker": "pnpm --filter @repq1/worker build",
+    "build:shared": "pnpm --filter @repq1/shared build",
+    "lint": "pnpm run -r lint",
+    "lint:fix": "pnpm run -r lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "typecheck": "pnpm run -r typecheck",
+    "test": "pnpm run -r test",
+    "clean": "pnpm run -r clean && rimraf node_modules",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "db:migrate": "pnpm --filter @repq1/api db:migrate",
+    "db:seed": "pnpm --filter @repq1/api db:seed",
+    "db:trigger-analysis": "pnpm --filter @repq1/api exec ts-node scripts/trigger-analysis.ts",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "@repq1/config": "workspace:*",
+    "prettier": "^3.2.5",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.4.2"
+  },
+  "packageManager": "pnpm@9.1.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

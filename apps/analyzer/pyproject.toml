@@ -1,0 +1,28 @@
+[project]
+name = "repq1-analyzer"
+version = "0.1.0"
+description = "Repq1 Python analysis service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.5.0",
+    "ruff>=0.4.0",
+    "pytest>=8.0.0",
+    "slowapi>=0.1.9",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

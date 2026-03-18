@@ -1,0 +1,30 @@
+{
+  "name": "@repq1/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared ESLint, TypeScript, and Prettier config for Repq1 monorepo",
+  "exports": {
+    "./eslint": "./eslint.config.js",
+    "./typescript/base": "./tsconfig/base.json",
+    "./typescript/nextjs": "./tsconfig/nextjs.json",
+    "./typescript/node": "./tsconfig/node.json"
+  },
+  "files": [
+    "eslint.config.js",
+    "tsconfig"
+  ],
+  "scripts": {
+    "dev": "node -e \"\"",
+    "lint": "echo 'Config package - no lint'",
+    "lint:fix": "echo 'Config package - no lint'",
+    "build": "echo 'Config package - no build'",
+    "typecheck": "echo 'Config package - no typecheck'",
+    "clean": "echo 'Config package - no clean'",
+    "test": "echo 'Config package - no tests'"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "eslint-config-prettier": "^9.1.0",
+    "typescript-eslint": "^8.8.0"
+  }
+}
