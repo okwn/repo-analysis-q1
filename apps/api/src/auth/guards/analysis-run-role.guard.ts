@@ -19,13 +19,13 @@ export class AnalysisRunRoleGuard implements CanActivate {
   constructor(
     private readonly prisma: PrismaService,
     private readonly access: WorkspaceAccessService,
-    private readonly reflector: Reflector,
+    private readonly reflector: Reflector
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const minRole = this.reflector.get<WorkspaceRole | undefined>(
       REQUIRE_ANALYSIS_RUN_ROLE,
-      context.getHandler(),
+      context.getHandler()
     );
     if (!minRole) return true;
 

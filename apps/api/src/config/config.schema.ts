@@ -1,11 +1,5 @@
 import { plainToInstance } from "class-transformer";
-import {
-  IsNumber,
-  IsOptional,
-  IsString,
-  IsIn,
-  validateSync,
-} from "class-validator";
+import { IsNumber, IsOptional, IsString, IsIn, validateSync } from "class-validator";
 
 const isProduction = () => process.env.NODE_ENV === "production";
 

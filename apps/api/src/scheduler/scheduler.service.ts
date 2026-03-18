@@ -8,7 +8,7 @@ import { ScheduleType } from "@prisma/client";
 export class SchedulerService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly queue: QueueService,
+    private readonly queue: QueueService
   ) {}
 
   /**
@@ -82,7 +82,7 @@ export class SchedulerService {
    */
   async setSchedule(
     repositoryId: string,
-    scheduleType: ScheduleType,
+    scheduleType: ScheduleType
   ): Promise<{ nextRunAt: Date | null }> {
     const repo = await this.prisma.repository.findUnique({
       where: { id: repositoryId },

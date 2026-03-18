@@ -1,9 +1,4 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  ForbiddenException,
-} from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from "@nestjs/common";
 import { Request } from "express";
 import { WorkspaceAccessService } from "../workspace-access.service";
 import type { AuthUser } from "../auth.types";

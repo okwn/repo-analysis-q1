@@ -1,9 +1,6 @@
 import { Controller, Get, Param, UseGuards } from "@nestjs/common";
 import { AnalysisRunsService } from "./analysis-runs.service";
-import type {
-  AnalysisRunResponseDto,
-  FindingResponseDto,
-} from "./dto/analysis-run.dto";
+import type { AnalysisRunResponseDto, FindingResponseDto } from "./dto/analysis-run.dto";
 import { AuthGuard } from "../auth/guards/auth.guard";
 import { AnalysisRunAccessGuard } from "../auth/guards/analysis-run-access.guard";
 

@@ -7,7 +7,6 @@ import { PrismaService } from "../prisma/prisma.service";
 describe("AuthService", () => {
   let service: AuthService;
   let jwt: JwtService;
-  let prisma: PrismaService;
 
   const mockUser = {
     id: "user-1",
@@ -51,7 +50,6 @@ describe("AuthService", () => {
 
     service = module.get<AuthService>(AuthService);
     jwt = module.get<JwtService>(JwtService);
-    prisma = module.get<PrismaService>(PrismaService);
   });
 
   it("resolves user from X-User-Id when DEV_ALLOW_DEV_USER", async () => {

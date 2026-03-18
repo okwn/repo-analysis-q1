@@ -52,11 +52,7 @@ export async function processRepoSync(data: RepoSyncJobData): Promise<string> {
   const { token } = await auth({ type: "installation", installationId });
   const octokit = new Octokit({ auth: token });
 
-  const [repoRes, readmeRes] = await Promise.all([
-    octokit.repos.get({ owner: data.owner, repo: data.repo }),
-    octokit.repos.getReadme({ owner: data.owner, repo: data.repo }).catch(() => null),
-  ]);
-
+  const repoRes = await octokit.repos.get({ owner: data.owner, repo: data.repo });
   const repoData = repoRes.data;
 
   const repository = await prisma.repository.upsert({

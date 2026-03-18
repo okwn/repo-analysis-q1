@@ -5,6 +5,7 @@ import { randomUUID } from "crypto";
 export const REQUEST_ID_HEADER = "x-request-id";
 export const REQUEST_ID_KEY = "requestId";
 
+/* eslint-disable @typescript-eslint/no-namespace */
 declare global {
   namespace Express {
     interface Request {
@@ -12,6 +13,7 @@ declare global {
     }
   }
 }
+/* eslint-enable @typescript-eslint/no-namespace */
 
 @Injectable()
 export class RequestIdMiddleware implements NestMiddleware {

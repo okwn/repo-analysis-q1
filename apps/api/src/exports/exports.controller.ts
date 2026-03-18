@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  Post,
-  Res,
-  UseGuards,
-} from "@nestjs/common";
+import { Controller, Get, Param, Post, Res, UseGuards } from "@nestjs/common";
 import { Response } from "express";
 import { ExportsService } from "./exports.service";
 import { AuthGuard } from "../auth/guards/auth.guard";
@@ -35,20 +28,12 @@ export class ExportsController {
 
   @Get(":id/download")
   @UseGuards(AuthGuard, ExportAccessGuard)
-  async downloadExport(
-    @Param("id") id: string,
-    @Res() res: Response,
-  ) {
-    const { content, contentType } =
-      await this.exports.getExportContent(id);
+  async downloadExport(@Param("id") id: string, @Res() res: Response) {
+    const { content, contentType } = await this.exports.getExportContent(id);
 
     const exportRecord = await this.exports.findExportById(id);
     const ext =
-      exportRecord.format === "json"
-        ? "json"
-        : exportRecord.format === "markdown"
-          ? "md"
-          : "pdf";
+      exportRecord.format === "json" ? "json" : exportRecord.format === "markdown" ? "md" : "pdf";
     const filename = `report-${exportRecord.analysisRunId}.${ext}`;
 
     res.setHeader("Content-Type", contentType);

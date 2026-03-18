@@ -2,7 +2,9 @@ import { ExecutionContext, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { InternalApiKeyGuard } from "./internal-api-key.guard";
 
-function createMockContext(headers: Record<string, string | string[] | undefined>): ExecutionContext {
+function createMockContext(
+  headers: Record<string, string | string[] | undefined>
+): ExecutionContext {
   return {
     switchToHttp: () => ({
       getRequest: () => ({ headers }),

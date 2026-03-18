@@ -35,7 +35,7 @@ export class AnalysisController {
     private readonly analyzer: AnalyzerService,
     private readonly orchestration: AnalysisOrchestrationService,
     private readonly prisma: PrismaService,
-    private readonly github: GithubService,
+    private readonly github: GithubService
   ) {}
 
   @Post("readme/:repositoryId")
@@ -43,7 +43,7 @@ export class AnalysisController {
   @RequireRepoRole(WorkspaceRole.MEMBER)
   async analyzeReadme(
     @Param("repositoryId") repositoryId: string,
-    @Body() body: ReadmeAnalysisRequestDto = {},
+    @Body() body: ReadmeAnalysisRequestDto = {}
   ): Promise<ReadmeAnalysisResult> {
     let content: string | undefined = body?.content;
 
@@ -55,9 +55,7 @@ export class AnalysisController {
       if (!repo) {
         throw new NotFoundException(`Repository ${repositoryId} not found`);
       }
-      const octokit = await this.github.getInstallationOctokit(
-        repo.installation.installationId,
-      );
+      const octokit = await this.github.getInstallationOctokit(repo.installation.installationId);
       try {
         const res = await octokit.repos.getReadme({
           owner: repo.owner,
@@ -66,7 +64,7 @@ export class AnalysisController {
         content = Buffer.from(res.data.content, "base64").toString("utf-8");
       } catch {
         throw new BadRequestException(
-          "Could not fetch README from GitHub. Provide content in request body.",
+          "Could not fetch README from GitHub. Provide content in request body."
         );
       }
     }
@@ -89,7 +87,7 @@ export class AnalysisController {
   @UseGuards(RepositoryAccessGuard, RepositoryRoleGuard)
   @RequireRepoRole(WorkspaceRole.MEMBER)
   async analyzeStructure(
-    @Param("repositoryId") repositoryId: string,
+    @Param("repositoryId") repositoryId: string
   ): Promise<StructureAnalysisResult> {
     const repo = await this.prisma.repository.findUnique({
       where: { id: repositoryId },
@@ -99,9 +97,7 @@ export class AnalysisController {
       throw new NotFoundException(`Repository ${repositoryId} not found`);
     }
 
-    const octokit = await this.github.getInstallationOctokit(
-      repo.installation.installationId,
-    );
+    const octokit = await this.github.getInstallationOctokit(repo.installation.installationId);
 
     let fileTree: string[];
     try {
@@ -111,13 +107,9 @@ export class AnalysisController {
         tree_sha: repo.defaultBranch,
         recursive: "1",
       });
-      fileTree = (treeRes.data.tree ?? [])
-        .filter((n) => n.path)
-        .map((n) => n.path!);
+      fileTree = (treeRes.data.tree ?? []).filter((n) => n.path).map((n) => n.path!);
     } catch {
-      throw new BadRequestException(
-        "Could not fetch repository tree from GitHub.",
-      );
+      throw new BadRequestException("Could not fetch repository tree from GitHub.");
     }
 
     const result = await this.analyzer.analyzeStructure({
@@ -145,7 +137,7 @@ export class AnalysisController {
         result.testPresenceScore +
         result.configHygieneScore +
         result.technicalDebtScore) /
-        6,
+        6
     );
 
     await this.prisma.scoreCard.create({
@@ -176,10 +168,7 @@ export class AnalysisController {
 
   @Get("score/:owner/:repo")
   @UseGuards(RepositoryOwnerRepoAccessGuard)
-  async getScore(
-    @Param("owner") owner: string,
-    @Param("repo") repo: string,
-  ): Promise<ScoreCard> {
+  async getScore(@Param("owner") owner: string, @Param("repo") repo: string): Promise<ScoreCard> {
     const repoRecord = await this.prisma.repository.findFirst({
       where: { owner, name: repo },
       include: { installation: true },
@@ -189,7 +178,7 @@ export class AnalysisController {
     }
 
     const octokit = await this.github.getInstallationOctokit(
-      repoRecord.installation.installationId,
+      repoRecord.installation.installationId
     );
 
     let readmeContent = "";

@@ -39,7 +39,10 @@ describe("ExportsService", () => {
           },
         },
         { provide: QueueService, useValue: { addReportGenerate: jest.fn() } },
-        { provide: ReportBuilderService, useValue: { buildReportData: jest.fn().mockReturnValue({}) } },
+        {
+          provide: ReportBuilderService,
+          useValue: { buildReportData: jest.fn().mockReturnValue({}) },
+        },
         { provide: ReportExportService, useValue: reportExportMock },
       ],
     }).compile();
@@ -50,7 +53,11 @@ describe("ExportsService", () => {
 
   describe("processExport", () => {
     it("throws when format is pdf (legacy)", async () => {
-      const prisma = (service as any).prisma as { reportExport: { findUnique: jest.Mock; update: jest.Mock } };
+      const prisma = (
+        service as unknown as {
+          prisma: { reportExport: { findUnique: jest.Mock; update: jest.Mock } };
+        }
+      ).prisma;
       prisma.reportExport.findUnique.mockResolvedValue({
         id: "exp-1",
         format: "pdf",
@@ -59,13 +66,15 @@ describe("ExportsService", () => {
       });
       prisma.reportExport.update.mockResolvedValue({});
 
-      await expect(service.processExport("exp-1")).rejects.toThrow(
-        "PDF export is not implemented"
-      );
+      await expect(service.processExport("exp-1")).rejects.toThrow("PDF export is not implemented");
     });
 
     it("generates json content for json format", async () => {
-      const prisma = (service as any).prisma as { reportExport: { findUnique: jest.Mock; update: jest.Mock } };
+      const prisma = (
+        service as unknown as {
+          prisma: { reportExport: { findUnique: jest.Mock; update: jest.Mock } };
+        }
+      ).prisma;
       prisma.reportExport.findUnique.mockResolvedValue({
         id: "exp-1",
         format: "json",

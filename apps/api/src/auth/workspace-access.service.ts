@@ -37,7 +37,11 @@ export class WorkspaceAccessService {
     return m;
   }
 
-  async requireRole(userId: string, workspaceId: string, minRole: WorkspaceRole): Promise<WorkspaceMembership> {
+  async requireRole(
+    userId: string,
+    workspaceId: string,
+    minRole: WorkspaceRole
+  ): Promise<WorkspaceMembership> {
     const m = await this.requireMembership(userId, workspaceId);
     const userLevel = ROLE_LEVEL[m.role];
     const requiredLevel = ROLE_LEVEL[minRole];
@@ -63,7 +67,10 @@ export class WorkspaceAccessService {
     return repo?.installation?.workspaceId ?? null;
   }
 
-  async requireRepositoryAccess(user: AuthUser, repositoryId: string): Promise<WorkspaceMembership> {
+  async requireRepositoryAccess(
+    user: AuthUser,
+    repositoryId: string
+  ): Promise<WorkspaceMembership> {
     const workspaceId = await this.getWorkspaceIdForRepository(repositoryId);
     if (!workspaceId) {
       throw new NotFoundException("Repository not found");
@@ -71,7 +78,11 @@ export class WorkspaceAccessService {
     return this.requireMembership(user.id, workspaceId);
   }
 
-  async requireRepositoryRole(user: AuthUser, repositoryId: string, minRole: WorkspaceRole): Promise<WorkspaceMembership> {
+  async requireRepositoryRole(
+    user: AuthUser,
+    repositoryId: string,
+    minRole: WorkspaceRole
+  ): Promise<WorkspaceMembership> {
     const workspaceId = await this.getWorkspaceIdForRepository(repositoryId);
     if (!workspaceId) {
       throw new NotFoundException("Repository not found");
@@ -82,7 +93,7 @@ export class WorkspaceAccessService {
   async requireRepositoryAccessByOwnerAndName(
     user: AuthUser,
     owner: string,
-    name: string,
+    name: string
   ): Promise<WorkspaceMembership> {
     const repo = await this.prisma.repository.findFirst({
       where: { owner, name },

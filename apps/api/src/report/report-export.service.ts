@@ -20,7 +20,9 @@ export class ReportExportService {
     sections.push(`- Overall score: **${data.summary.overallScore}/100**`);
     sections.push(`- Status: ${data.summary.status}`);
     sections.push(`- Analyzed: ${data.summary.analyzedAt}`);
-    sections.push(`- Findings: ${data.summary.findingCount} (${data.summary.criticalCount} critical, ${data.summary.warningCount} warning)`);
+    sections.push(
+      `- Findings: ${data.summary.findingCount} (${data.summary.criticalCount} critical, ${data.summary.warningCount} warning)`
+    );
     sections.push("");
 
     sections.push("## Score Breakdown");
@@ -47,11 +49,7 @@ export class ReportExportService {
       sections.push("");
       for (const f of data.findings) {
         const severityBadge =
-          f.severity === "CRITICAL"
-            ? "🔴"
-            : f.severity === "WARNING"
-              ? "🟡"
-              : "🔵";
+          f.severity === "CRITICAL" ? "🔴" : f.severity === "WARNING" ? "🟡" : "🔵";
         sections.push(`### ${severityBadge} ${f.title}`);
         sections.push("");
         sections.push(f.description);

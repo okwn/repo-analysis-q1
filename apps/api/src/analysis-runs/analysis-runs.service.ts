@@ -116,9 +116,7 @@ export class AnalysisRunsService {
     };
   }
 
-  async findLatestByRepositoryId(
-    repositoryId: string,
-  ): Promise<AnalysisRunResponseDto | null> {
+  async findLatestByRepositoryId(repositoryId: string): Promise<AnalysisRunResponseDto | null> {
     await this.ensureRepositoryExists(repositoryId);
     const run = await this.prisma.analysisRun.findFirst({
       where: { repositoryId },
@@ -136,9 +134,7 @@ export class AnalysisRunsService {
     return { ...this.toRunDto(run), trend };
   }
 
-  async findLatestScorecardByRepositoryId(
-    repositoryId: string,
-  ): Promise<ScoreCardDto | null> {
+  async findLatestScorecardByRepositoryId(repositoryId: string): Promise<ScoreCardDto | null> {
     await this.ensureRepositoryExists(repositoryId);
     const run = await this.prisma.analysisRun.findFirst({
       where: { repositoryId, status: "COMPLETED" },
@@ -182,9 +178,7 @@ export class AnalysisRunsService {
       startedAt: run.startedAt.toISOString(),
       completedAt: run.completedAt?.toISOString(),
       error: run.error ?? undefined,
-      scoreCard: run.scoreCard
-        ? this.toScoreCardDto(run.scoreCard)
-        : undefined,
+      scoreCard: run.scoreCard ? this.toScoreCardDto(run.scoreCard) : undefined,
       trend,
       findings: run.findings.map(this.toFindingDto),
       createdAt: run.createdAt.toISOString(),
@@ -193,14 +187,13 @@ export class AnalysisRunsService {
   }
 
   private computeTrend(
-    runs: Array<{ scoreCard: { overall: number } | null }>,
+    runs: Array<{ scoreCard: { overall: number } | null }>
   ): { direction: "up" | "down" | "neutral"; delta: number } | undefined {
     const latest = runs[0]?.scoreCard?.overall;
     const previous = runs[1]?.scoreCard?.overall;
     if (latest == null || previous == null) return undefined;
     const delta = latest - previous;
-    const direction =
-      delta > 0 ? "up" : delta < 0 ? "down" : "neutral";
+    const direction = delta > 0 ? "up" : delta < 0 ? "down" : "neutral";
     return { direction, delta };
   }
 

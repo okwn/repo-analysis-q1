@@ -1,9 +1,4 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  ForbiddenException,
-} from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from "@nestjs/common";
 import { Request } from "express";
 import { WorkspaceRole } from "@prisma/client";
 import { Reflector } from "@nestjs/core";
@@ -16,13 +11,13 @@ export const REQUIRE_WORKSPACE_ROLE = "requireWorkspaceRole";
 export class WorkspaceRoleGuard implements CanActivate {
   constructor(
     private readonly access: WorkspaceAccessService,
-    private readonly reflector: Reflector,
+    private readonly reflector: Reflector
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const minRole = this.reflector.get<WorkspaceRole | undefined>(
       REQUIRE_WORKSPACE_ROLE,
-      context.getHandler(),
+      context.getHandler()
     );
     if (!minRole) return true;
 

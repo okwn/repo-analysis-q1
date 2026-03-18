@@ -16,7 +16,7 @@ export class HealthService {
     private readonly prisma: PrismaService,
     private readonly queue: QueueService,
     private readonly analyzer: AnalyzerService,
-    private readonly config: ConfigService,
+    private readonly config: ConfigService
   ) {}
 
   async checkDatabase(): Promise<DependencyStatus> {

@@ -14,7 +14,7 @@ import type { AuthUser } from "../auth.types";
 export class AnalysisRunAccessGuard implements CanActivate {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly access: WorkspaceAccessService,
+    private readonly access: WorkspaceAccessService
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {

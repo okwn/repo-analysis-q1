@@ -29,10 +29,7 @@ export class WorkspacesController {
 
   @Get(":id/me")
   @UseGuards(WorkspaceMemberGuard)
-  async getMyMembership(
-    @Param("id") id: string,
-    @CurrentUser() user: AuthUser,
-  ) {
+  async getMyMembership(@Param("id") id: string, @CurrentUser() user: AuthUser) {
     const m = await this.workspaces.getMyMembership(user.id, id);
     return m ?? { role: null };
   }

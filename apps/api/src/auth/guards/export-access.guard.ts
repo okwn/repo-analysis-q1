@@ -14,7 +14,7 @@ import type { AuthUser } from "../auth.types";
 export class ExportAccessGuard implements CanActivate {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly access: WorkspaceAccessService,
+    private readonly access: WorkspaceAccessService
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -37,7 +37,10 @@ export class ExportAccessGuard implements CanActivate {
       throw new NotFoundException("Export not found");
     }
 
-    await this.access.requireMembership(user.id, exp.analysisRun.repository.installation.workspaceId);
+    await this.access.requireMembership(
+      user.id,
+      exp.analysisRun.repository.installation.workspaceId
+    );
     return true;
   }
 }

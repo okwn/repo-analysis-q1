@@ -24,7 +24,8 @@ describe("RepositoriesService", () => {
   });
 
   it("returns empty when workspaceIds is empty array", async () => {
-    const prisma = (service as any).prisma as { repository: { findMany: jest.Mock } };
+    const prisma = (service as unknown as { prisma: { repository: { findMany: jest.Mock } } })
+      .prisma;
     prisma.repository.findMany.mockResolvedValue([]);
 
     const result = await service.findAll([]);
@@ -37,7 +38,8 @@ describe("RepositoriesService", () => {
   });
 
   it("returns empty when workspaceIds is undefined", async () => {
-    const prisma = (service as any).prisma as { repository: { findMany: jest.Mock } };
+    const prisma = (service as unknown as { prisma: { repository: { findMany: jest.Mock } } })
+      .prisma;
     prisma.repository.findMany.mockResolvedValue([]);
 
     const result = await service.findAll(undefined);
@@ -50,7 +52,8 @@ describe("RepositoriesService", () => {
   });
 
   it("filters by workspaceIds when provided", async () => {
-    const prisma = (service as any).prisma as { repository: { findMany: jest.Mock } };
+    const prisma = (service as unknown as { prisma: { repository: { findMany: jest.Mock } } })
+      .prisma;
     const mockRepos = [
       {
         id: "r1",

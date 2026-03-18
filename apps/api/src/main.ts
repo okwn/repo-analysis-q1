@@ -30,7 +30,13 @@ async function bootstrap() {
   const isProd = config.get<string>("NODE_ENV") === "production";
   app.enableCors(
     corsOrigin && corsOrigin.trim()
-      ? { origin: corsOrigin.split(",").map((o) => o.trim()).filter(Boolean), credentials: true }
+      ? {
+          origin: corsOrigin
+            .split(",")
+            .map((o) => o.trim())
+            .filter(Boolean),
+          credentials: true,
+        }
       : isProd
         ? { origin: false, credentials: false }
         : undefined

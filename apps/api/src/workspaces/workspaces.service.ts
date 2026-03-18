@@ -82,10 +82,7 @@ export class WorkspacesService {
       const criticalCount =
         latestRun?.findings?.filter((f) => f.severity === "CRITICAL").length ?? 0;
 
-      if (
-        latestScore != null &&
-        (riskScore >= 50 || criticalCount > 0 || latestScore < 50)
-      ) {
+      if (latestScore != null && (riskScore >= 50 || criticalCount > 0 || latestScore < 50)) {
         highRisk.push({
           id: repo.id,
           fullName: repo.fullName,
@@ -125,9 +122,7 @@ export class WorkspacesService {
     declining.sort((a, b) => a.delta - b.delta);
 
     const averageHealthScore =
-      scores.length > 0
-        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-        : null;
+      scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
 
     return {
       workspaceId: workspace.id,
@@ -140,10 +135,10 @@ export class WorkspacesService {
     };
   }
 
-  async listWorkspaces(userId?: string): Promise<Array<{ id: string; name: string; slug: string }>> {
-    const where = userId
-      ? { members: { some: { userId } } }
-      : {};
+  async listWorkspaces(
+    userId?: string
+  ): Promise<Array<{ id: string; name: string; slug: string }>> {
+    const where = userId ? { members: { some: { userId } } } : {};
     const workspaces = await this.prisma.workspace.findMany({
       where,
       select: { id: true, name: true, slug: true },
@@ -159,12 +154,14 @@ export class WorkspacesService {
     return m;
   }
 
-  async listMembers(workspaceId: string): Promise<Array<{
-    id: string;
-    userId: string;
-    role: string;
-    user: { id: string; email: string; name: string | null; avatarUrl: string | null };
-  }>> {
+  async listMembers(workspaceId: string): Promise<
+    Array<{
+      id: string;
+      userId: string;
+      role: string;
+      user: { id: string; email: string; name: string | null; avatarUrl: string | null };
+    }>
+  > {
     const members = await this.prisma.workspaceMember.findMany({
       where: { workspaceId },
       include: { user: { select: { id: true, email: true, name: true, avatarUrl: true } } },

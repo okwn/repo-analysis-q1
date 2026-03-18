@@ -17,7 +17,7 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
-    private readonly jwt: JwtService,
+    private readonly jwt: JwtService
   ) {}
 
   async getUserFromRequest(req: {
@@ -89,7 +89,7 @@ export class AuthService {
   issueToken(user: AuthUser): string {
     return this.jwt.sign(
       { sub: user.id, email: user.email },
-      { expiresIn: this.config.get("JWT_EXPIRES_IN") ?? "7d" },
+      { expiresIn: this.config.get("JWT_EXPIRES_IN") ?? "7d" }
     );
   }
 }

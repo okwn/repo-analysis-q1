@@ -46,7 +46,7 @@ export class InstallationService {
 
   async removeRepositories(
     ghInstallationId: number,
-    repos: Array<{ id: number; name: string; full_name: string }>,
+    repos: Array<{ id: number; name: string; full_name: string }>
   ): Promise<void> {
     const installation = await this.prisma.githubInstallation.findUnique({
       where: { installationId: ghInstallationId },

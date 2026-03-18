@@ -9,5 +9,5 @@ export const CurrentUser = createParamDecorator(
       throw new Error("CurrentUser used without AuthGuard");
     }
     return user;
-  },
+  }
 );

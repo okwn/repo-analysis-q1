@@ -27,7 +27,7 @@ export class RepositoriesController {
     private readonly analysisRunsService: AnalysisRunsService,
     private readonly orchestration: AnalysisOrchestrationService,
     private readonly scheduler: SchedulerService,
-    private readonly access: WorkspaceAccessService,
+    private readonly access: WorkspaceAccessService
   ) {}
 
   @Get()
@@ -46,10 +46,7 @@ export class RepositoriesController {
   @Patch(":id/schedule")
   @UseGuards(RepositoryAccessGuard, RepositoryRoleGuard)
   @RequireRepoRole(WorkspaceRole.ADMIN)
-  async updateSchedule(
-    @Param("id") id: string,
-    @Body() body: UpdateScheduleDto,
-  ) {
+  async updateSchedule(@Param("id") id: string, @Body() body: UpdateScheduleDto) {
     const scheduleType = body.scheduleType as ScheduleType;
     return this.scheduler.setSchedule(id, scheduleType);
   }

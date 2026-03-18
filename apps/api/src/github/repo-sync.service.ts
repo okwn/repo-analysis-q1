@@ -24,7 +24,7 @@ export class RepoSyncService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly github: GithubService,
-    private readonly queue: QueueService,
+    private readonly queue: QueueService
   ) {}
 
   /**
@@ -46,7 +46,7 @@ export class RepoSyncService {
     const metadata = await this.fetchRepositoryMetadata(
       params.ghInstallationId,
       params.owner,
-      params.repo,
+      params.repo
     );
 
     const repo = await this.prisma.repository.upsert({
@@ -108,7 +108,7 @@ export class RepoSyncService {
     const metadata = await this.fetchRepositoryMetadata(
       repo.installation.installationId,
       repo.owner,
-      repo.name,
+      repo.name
     );
 
     await this.prisma.repository.update({
@@ -139,33 +139,38 @@ export class RepoSyncService {
   async fetchRepositoryMetadata(
     installationId: number,
     owner: string,
-    repo: string,
+    repo: string
   ): Promise<RepoMetadata> {
     const octokit = await this.github.getInstallationOctokit(installationId);
 
-    const [repoRes, readmeRes, languagesRes, issuesRes, pullsRes, releasesRes] =
-      await Promise.all([
-        octokit.repos.get({ owner, repo }),
-        octokit.repos.getReadme({ owner, repo }).catch(() => null),
-        octokit.repos.listLanguages({ owner, repo }).catch(() => ({ data: {} })),
-        octokit.issues.listForRepo({
+    const [repoRes, readmeRes, languagesRes, , pullsRes, releasesRes] = await Promise.all([
+      octokit.repos.get({ owner, repo }),
+      octokit.repos.getReadme({ owner, repo }).catch(() => null),
+      octokit.repos.listLanguages({ owner, repo }).catch(() => ({ data: {} })),
+      octokit.issues
+        .listForRepo({
           owner,
           repo,
           state: "open",
           per_page: 1,
-        }).catch(() => ({ data: [], headers: {} })),
-        octokit.pulls.list({
+        })
+        .catch(() => ({ data: [], headers: {} })),
+      octokit.pulls
+        .list({
           owner,
           repo,
           state: "open",
           per_page: 1,
-        }).catch(() => ({ data: [], headers: {} })),
-        octokit.repos.listReleases({
+        })
+        .catch(() => ({ data: [], headers: {} })),
+      octokit.repos
+        .listReleases({
           owner,
           repo,
           per_page: 1,
-        }).catch(() => ({ data: [] })),
-      ]);
+        })
+        .catch(() => ({ data: [] })),
+    ]);
 
     const repoData = repoRes.data;
     const pullsCount = (pullsRes as { data?: unknown[] }).data?.length ?? 0;

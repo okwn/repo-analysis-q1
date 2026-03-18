@@ -13,7 +13,7 @@ export class ExportsService {
     private readonly prisma: PrismaService,
     private readonly queue: QueueService,
     private readonly reportBuilder: ReportBuilderService,
-    private readonly reportExport: ReportExportService,
+    private readonly reportExport: ReportExportService
   ) {}
 
   async createExport(analysisRunId: string, format: ExportFormat) {

@@ -41,8 +41,7 @@ export class ReportBuilderService {
     ).length;
 
     const recommendations =
-      params.recommendations ??
-      this.deriveRecommendations(params.scoreCard, params.findings);
+      params.recommendations ?? this.deriveRecommendations(params.scoreCard, params.findings);
 
     return {
       summary: {
@@ -61,8 +60,7 @@ export class ReportBuilderService {
         technicalDebt: params.scoreCard.technicalDebt,
         docsScore: params.scoreCard.docsScore ?? undefined,
         maintainabilityScore: params.scoreCard.maintainabilityScore ?? undefined,
-        deliveryReadinessScore:
-          params.scoreCard.deliveryReadinessScore ?? undefined,
+        deliveryReadinessScore: params.scoreCard.deliveryReadinessScore ?? undefined,
         collaborationScore: params.scoreCard.collaborationScore ?? undefined,
         riskScore: params.scoreCard.riskScore ?? undefined,
       },

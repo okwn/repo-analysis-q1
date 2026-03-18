@@ -14,10 +14,7 @@ export class AnalysisRunsExportsController {
   @Post(":id/export")
   @UseGuards(AnalysisRunAccessGuard, AnalysisRunRoleGuard)
   @RequireAnalysisRunRole(WorkspaceRole.MEMBER)
-  async createExport(
-    @Param("id") analysisRunId: string,
-    @Body() body: { format?: ExportFormat },
-  ) {
+  async createExport(@Param("id") analysisRunId: string, @Body() body: { format?: ExportFormat }) {
     const format = (body?.format ?? "json") as ExportFormat;
     if (!["json", "markdown"].includes(format)) {
       throw new Error("Invalid format. Use json or markdown. PDF is planned.");

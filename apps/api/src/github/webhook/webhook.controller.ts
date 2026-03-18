@@ -23,7 +23,7 @@ export class WebhookController {
     private readonly delivery: WebhookDeliveryService,
     private readonly config: GithubConfigService,
     private readonly installation: InstallationService,
-    private readonly queue: QueueService,
+    private readonly queue: QueueService
   ) {}
 
   @Post()
@@ -31,7 +31,7 @@ export class WebhookController {
     @Req() req: RawBodyRequest<Request>,
     @Headers("x-hub-signature-256") signature: string | undefined,
     @Headers("x-github-delivery") deliveryId: string | undefined,
-    @Headers("x-github-event") event: string | undefined,
+    @Headers("x-github-event") event: string | undefined
   ) {
     if (!this.config.isWebhookConfigured) {
       throw new BadRequestException("Webhook secret not configured");
@@ -82,7 +82,7 @@ export class WebhookController {
     event: string,
     action: string | undefined,
     payload: object,
-    installationId: number | undefined,
+    installationId: number | undefined
   ): Promise<void> {
     switch (event) {
       case "installation":
@@ -102,7 +102,7 @@ export class WebhookController {
   private async handleInstallation(
     action: string | undefined,
     payload: object,
-    installationId: number | undefined,
+    installationId: number | undefined
   ): Promise<void> {
     if (!installationId) return;
 
@@ -136,7 +136,7 @@ export class WebhookController {
   private async handleInstallationRepositories(
     action: string | undefined,
     payload: object,
-    installationId: number | undefined,
+    installationId: number | undefined
   ): Promise<void> {
     if (!installationId) return;
 
@@ -167,7 +167,7 @@ export class WebhookController {
   private async handleRepository(
     action: string | undefined,
     payload: object,
-    installationId: number | undefined,
+    installationId: number | undefined
   ): Promise<void> {
     if (!installationId) return;
 

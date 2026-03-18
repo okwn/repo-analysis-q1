@@ -1,9 +1,4 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  ForbiddenException,
-} from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from "@nestjs/common";
 import { Request } from "express";
 import { WorkspaceAccessService } from "../workspace-access.service";
 import type { AuthUser } from "../auth.types";
@@ -17,8 +12,7 @@ export class RepositoryAccessGuard implements CanActivate {
     const user = req.user;
     if (!user) throw new ForbiddenException("Authentication required");
 
-    const repositoryId =
-      req.params?.id ?? req.params?.repositoryId ?? null;
+    const repositoryId = req.params?.id ?? req.params?.repositoryId ?? null;
     if (!repositoryId) throw new ForbiddenException("Repository ID required");
 
     await this.access.requireRepositoryAccess(user, repositoryId);

@@ -1,5 +1,3 @@
-import { IsString, IsOptional } from "class-validator";
-
 export class AnalysisRunResponseDto {
   id!: string;
   repositoryId!: string;

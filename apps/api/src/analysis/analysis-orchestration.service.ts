@@ -6,7 +6,7 @@ import { QueueService } from "../queue/queue.service";
 export class AnalysisOrchestrationService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly queue: QueueService,
+    private readonly queue: QueueService
   ) {}
 
   async triggerAnalysis(repositoryId: string): Promise<{
